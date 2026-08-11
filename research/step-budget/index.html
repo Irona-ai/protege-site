@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The step budget binds before the model does — Protégé Research</title>
-<meta name="description" content="On the TauBench3 banking holdout, the gold-standard CX and tool-calling benchmark, doubling the step budget nearly doubled our pass rate at the same cost per solve — closing four fifths of the gap to Claude Opus 5 at 1/42nd the cost per solved task.">
+<meta name="description" content="On the TauBench3 banking holdout, the gold-standard CX and tool-calling benchmark, doubling the step budget nearly doubled our pass rate at the same cost per solve, closing four fifths of the gap to Claude Opus 5 at 1/42nd the cost per solved task.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 
@@ -142,10 +142,9 @@
   <div class="wrap">
     <p class="post-meta">Research &middot; 11 August 2026 &middot; Tushar Jain</p>
     <h1 class="t-h2">The step budget binds before the model does.</h1>
-    <p class="lede">On the TauBench3 banking holdout &mdash; 29 tasks, four trials deep &mdash; doubling the
-      step budget nearly doubled our pass rate, at the same cost per solved task and without changing a single
-      weight. Pure harness optimization closed four fifths of the gap to Claude Opus 5, which costs 42&times;
-      more per solve.</p>
+    <p class="lede">On the TauBench3 banking holdout, 29 tasks run four trials deep, doubling the step budget
+      nearly doubled our pass rate at the same cost per solved task, without changing a single weight. That
+      closed four fifths of the gap to Claude Opus 5, which costs 42&times; more per solve.</p>
   </div>
 </section>
 
@@ -153,32 +152,31 @@
 <section class="bmk" id="setup">
   <div class="wrap">
     <div class="prose">
-      <p>The domain is <b>TauBench3 banking</b>, the gold-standard benchmark for customer-experience agents and
+      <p>The domain is TauBench3 banking, the gold-standard benchmark for customer-experience agents and
         tool calling: an agent works a real customer request against a bank's API, and the task either gets
         completed correctly or it does not. That makes it the closest public proxy for exactly the workflows
-        customers ask us to replace &mdash; high volume, bounded, tool-heavy, and expensive to get wrong.</p>
-      <p>We split its <b>97 tasks into 68 for training and 29 held out for testing</b>. Every number on this
+        customers ask us to replace: high volume, bounded, tool-heavy, and expensive to get wrong.</p>
+      <p>We split its 97 tasks into 68 for training and 29 held out for testing. Every number on this
         page comes from the 29. No configuration saw them.</p>
-      <p>We ran four agent configurations against that holdout, <b>four trials each</b>, for 116 rollouts per
-        configuration. Costs are agent-only &mdash; the tokens the agent itself burned, excluding the
+      <p>We ran four agent configurations against that holdout, four trials each, for 116 rollouts per
+        configuration. Costs are agent-only, counting the tokens the agent itself burned and excluding the
         evaluation harness around it.</p>
       <p><b>Everything on this page is harness optimization.</b> Three of the four arms run the same underlying
         open model, a DeepSeek flash variant, at identical weights. Nothing was fine-tuned, distilled or
-        retrained for any of these results. What differs is the harness around the model &mdash; how it is
-        prompted and scaffolded, how its output is constrained, and how many actions it is allowed to take
-        before being cut off. Every delta between those three arms is attributable to that and nothing else.</p>
+        retrained for any of these results. What differs is the harness around the model: how it is
+        prompted and scaffolded, and how many actions it is allowed to take before being cut off. Every delta between those three arms is attributable to that and nothing else.</p>
       <ul>
-        <li><b>Claude Opus 5</b> &mdash; the frontier reference, at <code>max_steps=200</code>. Included as the
+        <li><b>Claude Opus 5</b>, the frontier reference, at <code>max_steps=200</code>. Included as the
           accuracy ceiling we measure against, not as something we sell.</li>
-        <li><b>BaseModel</b> &mdash; the flash model in its stock configuration, at <code>max_steps=50</code>.</li>
-        <li><b>Protégé Optimized</b> &mdash; that same harness after our optimization pass, at
+        <li><b>BaseModel</b>, the flash model in its stock configuration, at <code>max_steps=50</code>.</li>
+        <li><b>Protégé Optimized</b>, that same harness after our optimization pass, at
           <code>max_steps=100</code>. The step budget is the lever that mattered most, which is the finding
           below.</li>
-        <li><b>Prime Agent</b> &mdash; a genuinely different agent harness over the same weights, at
+        <li><b>Prime Agent</b>, a genuinely different agent harness over the same weights, at
           <code>max_steps=50</code>. A harness-versus-harness comparison, not a strawman: it makes a deliberate
           bet on minimal context.</li>
       </ul>
-      <p><code>pass^k</code> is strict: it counts a task as solved only if <b>all k trials</b> pass. So
+      <p><code>pass^k</code> is strict: it counts a task as solved only if all k trials pass. So
         <code>pass^1</code> is accuracy and <code>pass^4</code> is reliability, and the distance between them is
         how often a configuration gets lucky.</p>
     </div>
@@ -271,7 +269,7 @@
 
     <div class="prose" style="margin-top:32px">
       <p>BaseModel to Protégé Optimized is <b>+0.233 on pass^1</b>, from 0.250 to 0.483. The pass rate nearly
-        doubled and the cost per solved task went from <b>$0.54 to $0.55</b> &mdash; one cent.</p>
+        doubled and the cost per solved task went from $0.54 to $0.55, a difference of one cent.</p>
       <p>That flatness is the whole point. Doubling the step budget roughly doubles what a rollout costs, from
         $0.136 to $0.264. It also roughly doubles how many tasks get solved. The two cancel, so you buy the
         accuracy at par. Total spend rises, from $15.76 to $30.60, but the unit economics of a solved task are
@@ -282,7 +280,7 @@
 
     <p class="callout">This is the trainingless result the ladder exists to find. The weights never changed;
       only the harness did. Before any GPU is booked, the question is whether the workflow is
-      <em>under-resourced</em> rather than under-trained &mdash; and here it was. A step budget is a config
+      <em>under-resourced</em> rather than under-trained. Here it was. A step budget is a config
       change, and it bought more than a fine-tune plausibly would have.</p>
   </div>
 </section>
@@ -317,17 +315,16 @@
     </div>
 
     <div class="prose" style="margin-top:32px">
-      <p>Opus 5 wins on accuracy by <b>6.0 points of pass^1</b>, 0.543 against 0.483. It charges
-        <b>42&times; more per solved task</b> for them, and <b>47.8&times; more</b> to run the holdout end to
+      <p>Opus 5 wins on accuracy by 6.0 points of pass^1, 0.543 against 0.483. It charges
+        <b>42&times; more per solved task</b> for them, and 47.8&times; more to run the holdout end to
         end: $1,462.64 against $30.60.</p>
       <p>Whether that trade is worth taking is a question about your workflow, not about the models. Six points
         matter enormously in an irreversible action and barely at all in a step a human reviews anyway. What the
         table does is make it a decision instead of a default.</p>
       <p>The other harness is the more interesting comparison. Prime Agent runs the <em>same weights</em> as our
-        arm and lands <b>15.5 points lower</b> while being <b>11&times; cheaper per solve</b>. Two harnesses,
-        one model, and the entire spread between them is architecture. That is the size of the prize in harness
-        optimization, and it is also the warning: tuned toward minimum cost per rollout, a harness finds a real
-        minimum on the wrong axis.</p>
+        arm and lands 15.5 points lower while being 11&times; cheaper per solve. Same weights, two harnesses,
+        and every point of that spread comes from architecture. It also shows how the optimization can go wrong:
+        tuned toward the lowest cost per rollout, a harness will find one, on the wrong axis.</p>
     </div>
   </div>
 </section>
@@ -355,14 +352,14 @@
 
     <div class="prose" style="margin-top:32px">
       <p>This is the more useful finding, and the less flattering one. Our remaining deficit against Opus 5 is
-        <b>mostly variance, not capability</b> &mdash; the tasks are largely within reach, and we do not reach
-        them dependably.</p>
+        mostly variance rather than capability. The tasks are largely within reach and we do not reach them
+        dependably.</p>
       <p>It also matters downstream. A complementarity gate that requires three of four trials to pass sits
         exactly where <code>pass^4</code> lives, so consistency, not headline accuracy, is what decides how much
         verified data a teacher actually yields.</p>
       <p>One honest wrinkle: BaseModel retains 55.2% against our 49.9%. Our scaffold bought accuracy and gave up
         a little relative consistency. At 29 tasks we would not read much into a five-point difference in a
-        derived ratio, and we are not claiming it is real &mdash; but it is in the table, so it is here.</p>
+        derived ratio, and we are not claiming it is real, but it is in the table, so it is here.</p>
     </div>
   </div>
 </section>
@@ -501,18 +498,18 @@
 
     <div class="prose" style="margin-top:36px">
       <h3>Tool calls per run barely move at all</h3>
-      <p>Across every configuration, from the frontier model to the stock one, a run makes between <b>30.9 and
-        38.5 tool calls</b>. That is a narrow band for arms whose pass rates differ by a factor of two.</p>
+      <p>Across every configuration, from the frontier model to the stock one, a run makes between 30.9 and
+        38.5 tool calls. That is a narrow band for arms whose pass rates differ by a factor of two.</p>
       <p>The task decides roughly how many bank API calls are required, and that is a property of the customer
-        request, not of the model answering it. Better models do not use <em>fewer</em> tools &mdash; they use
-        them <b>more successfully</b>. Every bit of the separation shows up once you divide by successes instead
+        request, not of the model answering it. Better models do not use fewer tools. They use
+        them more successfully. Every bit of the separation shows up once you divide by successes instead
         of by runs.</p>
     </div>
 
     <div class="prose" style="margin-top:30px">
       <h3>The same result, a very different bill</h3>
       <p>Divide context by successes and the harnesses separate by more than an order of magnitude. The leanest
-        burned <b>234,453 tokens per task solved</b>. The heaviest burned <b>3,915,761</b>, about
+        burned 234,453 tokens per task solved. The heaviest burned 3,915,761, about
         <b>16.7&times; as much</b>, for six points more accuracy.</p>
     </div>
 
@@ -577,13 +574,13 @@
 
     <div class="prose" style="margin-top:32px">
       <h3>Per success, we are already close to Opus</h3>
-      <p>On effort per solved task our configuration is near parity with the frontier: <b>4.7% more LLM
-        calls</b> (55.3 against 52.8), <b>17% more tool calls</b> (79.7 against 68.1), and <b>3.7% fewer input
-        tokens</b> (3.77M against 3.92M). We are not spending materially more work per win. We win less often
+      <p>On effort per solved task our configuration is near parity with the frontier: 4.7% more LLM
+        calls (55.3 against 52.8), 17% more tool calls (79.7 against 68.1), and 3.7% fewer input
+        tokens (3.77M against 3.92M). We are not spending materially more work per win. We win less often
         inside the budget we were given.</p>
-      <p>BaseModel is where the waste is legible: <b>123.6 tool calls per solve</b> against Opus's 68.1. The
-        weak configuration burns nearly twice the actions to land one success, while making <em>fewer</em> tool
-        calls per run than we do. It is not doing less. It is getting less back.</p>
+      <p>BaseModel is where the waste is legible: 123.6 tool calls per solve against Opus's 68.1. The
+        weak configuration burns nearly twice the actions to land one success while making fewer tool calls per
+        run than we do. It is not doing less work, it is getting less back for the work it does.</p>
 
       <h3>The cap rate is the step-budget result, stated directly</h3>
       <p>The <code>capped</code> column counts rollouts that hit the step ceiling before finishing. Read down
@@ -591,17 +588,17 @@
       <p>That is the same finding as the pass-rate jump, seen from the other side. BaseModel was not failing
         these tasks so much as being <b>stopped part-way through them</b> on more than half of all rollouts.
         Doubling the budget cut that to 6% and bought +0.233. The residual 6% says there is a little left above
-        100 steps &mdash; but not another +0.233, because there is only 6% of it to recover.</p>
+        100 steps, but not another +0.233, because only 6% of it remains to recover.</p>
       <p>It also shows the frontier comparison is not budget-limited on its side: Opus never hit the cap at 200.
         Its 200-step allowance was genuinely non-binding, so its 0.543 is what it scores with room to spare,
         while ours is scored against a ceiling we still touch one run in sixteen.</p>
 
       <h3>Prime Agent is an order of magnitude apart on context</h3>
-      <p>At <b>234,453 input tokens per solve</b>, Prime Agent is <b>16.7&times; leaner than Opus</b> and
+      <p>At 234,453 input tokens per solve, Prime Agent is 16.7&times; leaner than Opus and
         16.1&times; leaner than our configuration. It holds 2,199 tokens of context per call where everyone else
         holds 43k to 74k.</p>
-      <p>It pays in round trips: <b>106.6 LLM calls per solve</b>, the worst of the four, and a 31% cap rate at
-        its 50-step budget. And it never got the matched-budget rerun the Standard arm did. Of the four numbers
+      <p>It pays in round trips: 106.6 LLM calls per solve, the worst of the four, and a 31% cap rate at
+        its 50-step budget. And it never got the doubled-budget rerun that took BaseModel to 100. Of the four numbers
         on this page, <b>its accuracy is the one most likely to be understated</b>, because at 50 actions it was
         still being cut off on nearly a third of its rollouts.</p>
     </div>
@@ -643,7 +640,7 @@
 
     <p class="callout">The third caveat is the one we would push back on hardest if someone else published this
       table. We are publishing it anyway, with the gap named, because the step-budget result is large enough to
-      survive it &mdash; and because a finding we only report once it is airtight is a finding we report too
+      survive it, and because a finding we only report once it is airtight is one we report too
       late to act on.</p>
 
     <p class="footnote">TauBench3 banking, 29-task held-out test split of 97, 4 trials per task, 116 rollouts
@@ -660,8 +657,8 @@
     <h2 class="t-h4">What this changes for us</h2>
     <div class="prose">
       <p>The step budget moved to the top of our harness checklist, above prompt and scaffold changes and well
-        above training. It is the cheapest variable in the stack and it was the binding one here &mdash; which
-        is consistent with what we have seen in every harness we have tried it in.</p>
+        above training. It is the cheapest variable in the stack and it was the binding one here, consistent
+        with what we have seen in every harness we have tried.</p>
       <p>The wider point is that <b>the harness is an optimization target in its own right</b>, and an
         underrated one. Two harnesses over identical weights spanned 15.5 points here; one config change inside
         a single harness was worth 23.3. Both of those are larger than what a training run typically returns on
@@ -671,8 +668,8 @@
         not that we are within six points. The 6% cap rate says there is something left up there, and bounds it
         at nowhere near what the last doubling bought.</p>
       <p>Prime Agent gets a rerun too, for the opposite reason. It was capping on 31% of rollouts at 50 steps
-        and never got the matched-budget run the Standard arm did, so its 0.328 is the least trustworthy number
-        we published here &mdash; and it is understated, not overstated.</p>
+        and never got the doubled-budget run that took BaseModel to 100, so its 0.328 is the least trustworthy number
+        we published here, and it is understated rather than overstated.</p>
     </div>
 
     <div class="endcta">
