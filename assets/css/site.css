@@ -286,11 +286,15 @@ section.tight { padding-block: clamp(48px, 6vw, 72px); }
   letter-spacing: -.02em;
 }
 
-/* three short items fit a phone once the wordmark steps aside */
+/* Three short items fit a phone once the wordmark steps aside — and only three.
+   Adding Research made a fourth, which pushed the CTA off-screen at 390px, so
+   Contact drops out here. It is a mailto that is also in every footer, and the
+   CTA next to it covers the same intent. If you add a nav item, re-measure. */
 @media (max-width: 700px) {
   .nav-links { gap: 16px; font-size: 13px; }
   .nav .wrap { gap: 12px; }
   .brand .word { display: none; }
+  .nav-links .nav-opt { display: none; }
 }
 @media (max-width: 380px) {
   .nav-links { gap: 12px; font-size: 12px; }
@@ -1574,6 +1578,12 @@ table.grid {
 .bmk-sub { margin-top: 14px; font-size: 16px; line-height: 26px; color: var(--text-2); max-width: 62ch; }
 
 .bars { margin-top: 36px; display: grid; gap: 34px; max-width: 880px; }
+/* Four small charts read better two-up than as a 16-bar column. */
+@media (min-width: 900px) {
+  .bars.bars-2 { max-width: 1040px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 48px; }
+  .bars-2 .bar { grid-template-columns: minmax(0, 118px) minmax(0, 1fr); gap: 12px; }
+  .bars-2 .bar .val { grid-column: 2; margin-top: -4px; }
+}
 .barset h3 .scale { color: var(--text-3); letter-spacing: .08em; }
 .barset h3 .scale::before { content: "\00a0\00a0\00b7\00a0\00a0"; }
 .barset h3 {
@@ -1638,6 +1648,102 @@ table.grid {
   .kv > div { padding-right: 0; }
   .kv > div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--border-faint); }
 }
+
+/* --------------------------------------------------------------------------
+   RESEARCH — index list and post body
+   -------------------------------------------------------------------------- */
+
+/* The post list. One row per post; the whole row is the target, so there is no
+   "read more" link competing with the title. */
+.postlist { list-style: none; margin-top: 8px; border-top: 1px solid var(--border-muted); }
+.postlist > li { border-bottom: 1px solid var(--border-faint); }
+.postlist a {
+  display: grid;
+  grid-template-columns: minmax(0, 148px) minmax(0, 1fr);
+  gap: 8px 28px;
+  padding: 26px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.postlist a:hover .pl-title { color: var(--heat-text); }
+.pl-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  line-height: 1.7;
+  padding-top: 5px;
+}
+/* These are spans inside an <a>, so they need to be told to stack. */
+.pl-title { display: block; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.28; letter-spacing: -.018em; font-weight: 650; }
+.pl-dek { display: block; margin-top: 9px; font-size: 15px; line-height: 25px; color: var(--text-2); max-width: 62ch; }
+.pl-meta { display: block; }
+@media (max-width: 700px) {
+  .postlist a { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
+  .pl-meta { padding-top: 0; }
+}
+
+/* Post body prose. Deliberately narrow: 68ch is the reading measure, and the
+   charts and tables below are allowed to break out past it. */
+.prose { max-width: 68ch; }
+.prose p { margin-top: 18px; font-size: 16px; line-height: 28px; color: var(--text-2); }
+.prose p:first-child { margin-top: 0; }
+.prose p b, .prose p strong { color: var(--accent-black); font-weight: 650; }
+.prose h3 {
+  margin-top: 40px;
+  font-size: clamp(19px, 2.1vw, 23px);
+  line-height: 1.3;
+  letter-spacing: -.018em;
+  font-weight: 650;
+  max-width: 30ch;
+}
+.prose h3 + p { margin-top: 12px; }
+.prose code {
+  font-family: var(--mono);
+  font-size: .88em;
+  background: var(--black-a4);
+  border: 1px solid var(--border-faint);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.prose ul { margin-top: 16px; padding-left: 0; list-style: none; }
+.prose ul li {
+  position: relative;
+  margin-top: 10px;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 27px;
+  color: var(--text-2);
+}
+.prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--heat-100);
+}
+
+.post-meta {
+  margin-top: 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* Many-column tables: a 34% first column does not fit, and `table-layout: fixed`
+   ignores min-width on cells, so the longest row label overflows into the next
+   column instead of widening its own. Auto layout sizes to content; .table-scroll
+   already provides the horizontal scroll these tables need. */
+.grid.grid-wide { table-layout: auto; min-width: 880px; }
+.grid.grid-wide th:first-child,
+.grid.grid-wide td:first-child { width: auto; padding-right: 22px; }
+.grid.grid-wide th, .grid.grid-wide td { white-space: nowrap; }
 
 /* --------------------------------------------------------------------------
    TEAM PAGE

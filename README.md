@@ -5,6 +5,8 @@ Static marketing site for Protégé. Two pages, no build step, no dependencies.
 ```
 index.html              landing page
 benchmarks/index.html   full benchmark results
+research/index.html     research index, one row per post
+research/<slug>/         a research post
 team/index.html         about, founder bio, roster
 assets/css/site.css     all styles, Firecrawl design tokens
 assets/js/site.js       nav hairline state and scroll reveals
@@ -138,10 +140,38 @@ Watch the mobile block: the desktop reveal rules set a `transform` on
 `.onode-label`, and every state has to undo it below 900px or the selected node's
 label lands on top of its own icon.
 
+## Research posts
+
+`research/` is the index; each post is `research/<slug>/index.html`. Posts reuse the
+benchmarks page's furniture — `.bmk`, `.bars`/`.barset`/`.bar`, `.grid`, `.kv`,
+`.callout`, `.footnote` — plus `.prose` for body copy and `.postlist` for the index.
+
+Adding a post means four edits: the post file, a `<li>` in `research/index.html`,
+two `<url>` entries in `sitemap.xml`, and the `hasPart` array in the index page's
+JSON-LD.
+
+Three traps, all of which bit while building the first post:
+
+- **`table.grid` is `table-layout: fixed`**, which makes `min-width` on a cell a
+  no-op — a long row label overflows into the next column instead of widening its
+  own. Many-column tables need `.grid-wide`, which switches to `table-layout: auto`
+  and leans on `.table-scroll` for the overflow.
+- **`.pl-title` and `.pl-dek` are spans inside the row `<a>`**, so they need an
+  explicit `display: block` or the title and the summary run together on one line.
+- **The nav fits three items plus the CTA, and no more.** Adding Research made four
+  and pushed `Book a call` off-screen at 390px. Contact carries `.nav-opt` and is
+  hidden under 700px; it is a mailto that is also in every footer. If you add a nav
+  item, re-measure at 390 before assuming it fits.
+
+Every derived figure in a post must reproduce from a table printed in that same
+post. Where a run has no standard deviations, or the arms were not run at matched
+budgets, the post says so in the body — not in a footnote.
+
 ## Navigation
 
-Three items plus the CTA: **Product** (jumps to the four-step loop), **About**
-(the team page), **Contact** (mailto). Benchmarks is deliberately not in the nav;
+Four items plus the CTA: **Product** (jumps to the four-step loop), **Research**,
+**About** (the team page), **Contact** (mailto, hidden below 700px). Benchmarks is
+deliberately not in the nav;
 it is reached from the hero's secondary button, from each proof block, and from
 both footers. If that page stops getting traffic, the nav is the first place to
 look.
