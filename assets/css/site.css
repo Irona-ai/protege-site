@@ -1578,12 +1578,33 @@ table.grid {
 .bmk-sub { margin-top: 14px; font-size: 16px; line-height: 26px; color: var(--text-2); max-width: 62ch; }
 
 .bars { margin-top: 36px; display: grid; gap: 34px; max-width: 880px; }
-/* Four small charts read better two-up than as a 16-bar column. */
+/* Four small charts read better two-up than as a 16-bar column. The value stays
+   to the right of its bar — putting it underneath doubles the row height and
+   breaks the scan down the value column. */
 @media (min-width: 900px) {
-  .bars.bars-2 { max-width: 1040px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 48px; }
-  .bars-2 .bar { grid-template-columns: minmax(0, 118px) minmax(0, 1fr); gap: 12px; }
-  .bars-2 .bar .val { grid-column: 2; margin-top: -4px; }
+  .bars.bars-2 { max-width: 1060px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 44px; }
+  .bars-2 .bar { grid-template-columns: minmax(0, 104px) minmax(0, 1fr) max-content; gap: 10px; }
 }
+
+/* A bar called out as the notable one — the cheapest or the most expensive —
+   without claiming it is ours. .is-us is for our arm; .is-hi is for whichever
+   end of the range the sentence above is pointing at. */
+.bar.is-hi .fill { background: var(--heat-100); }
+.bar.is-hi .who { font-weight: 600; }
+
+/* Axis caption under a chart, naming the unit the bars are in. */
+.barcap {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--text-3);
+}
+
+/* Numeric tables: figures right-aligned and set in mono so digits line up in
+   columns and magnitudes are comparable down the page. */
+.grid-num td, .grid-num thead th:not(:first-child) { text-align: right; }
+.grid-num tbody td { font-family: var(--mono); font-size: 13px; letter-spacing: -.01em; }
 .barset h3 .scale { color: var(--text-3); letter-spacing: .08em; }
 .barset h3 .scale::before { content: "\00a0\00a0\00b7\00a0\00a0"; }
 .barset h3 {

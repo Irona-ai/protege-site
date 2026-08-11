@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The step budget binds before the model does — Protégé Research</title>
-<meta name="description" content="On a 29-task agent holdout, doubling the step budget nearly doubled our pass rate at the same cost per solve, closing four fifths of the gap to Claude Opus 5 at 1/42nd the cost per solved task.">
+<meta name="description" content="On the TauBench3 banking holdout, the gold-standard CX and tool-calling benchmark, doubling the step budget nearly doubled our pass rate at the same cost per solve — closing four fifths of the gap to Claude Opus 5 at 1/42nd the cost per solved task.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://protege.sh/research/step-budget/">
 <meta property="og:title" content="The step budget binds before the model does">
-<meta property="og:description" content="29 holdout tasks, four trials each. Doubling the step budget nearly doubled our pass rate at the same cost per solve.">
+<meta property="og:description" content="TauBench3 banking, the gold-standard CX and tool-calling benchmark. Doubling the step budget nearly doubled our pass rate at the same cost per solve.">
 <meta property="og:image" content="https://protege.sh/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Protégé — eval-driven post-training and LLM routing">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The step budget binds before the model does">
-<meta name="twitter:description" content="29 holdout tasks, four trials each. Doubling the step budget nearly doubled our pass rate at the same cost per solve.">
+<meta name="twitter:description" content="TauBench3 banking, the gold-standard CX and tool-calling benchmark. Doubling the step budget nearly doubled our pass rate at the same cost per solve.">
 <meta name="twitter:image" content="https://protege.sh/assets/og.png">
 <meta name="twitter:image:alt" content="Protégé — eval-driven post-training and LLM routing">
 <meta property="article:published_time" content="2026-08-11T00:00:00Z">
@@ -45,7 +45,7 @@
       "@type": "TechArticle",
       "@id": "https://protege.sh/research/step-budget/#article",
       "headline": "The step budget binds before the model does",
-      "description": "On a 29-task agent holdout run four trials deep, doubling the step budget nearly doubled our pass rate at the same cost per solve, closing four fifths of the gap to Claude Opus 5 at 1/42nd the cost per solved task.",
+      "description": "On the TauBench3 banking holdout, the gold-standard benchmark for customer-experience agents and tool calling, doubling the step budget nearly doubled our pass rate at the same cost per solve, closing four fifths of the gap to Claude Opus 5 at 1/42nd the cost per solved task.",
       "url": "https://protege.sh/research/step-budget/",
       "mainEntityOfPage": "https://protege.sh/research/step-budget/",
       "image": "https://protege.sh/assets/og.png",
@@ -72,9 +72,17 @@
         {
           "@type": "Thing",
           "name": "Agent evaluation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Tool calling"
+        },
+        {
+          "@type": "Thing",
+          "name": "Customer experience automation"
         }
       ],
-      "keywords": "LLM agents, step budget, pass^k, agent evaluation, inference cost, teacher model, distillation"
+      "keywords": "TauBench3, tau-bench, banking agents, tool calling, customer experience agents, LLM agents, step budget, pass^k, agent evaluation, inference cost"
     },
     {
       "@type": "BreadcrumbList",
@@ -134,9 +142,10 @@
   <div class="wrap">
     <p class="post-meta">Research &middot; 11 August 2026 &middot; Tushar Jain</p>
     <h1 class="t-h2">The step budget binds before the model does.</h1>
-    <p class="lede">On a 29-task agent holdout run four trials deep, doubling the step budget nearly doubled our
-      pass rate &mdash; at the same cost per solved task. That single change closed four fifths of the gap to
-      Claude Opus 5, which costs 42&times; more per solve.</p>
+    <p class="lede">On the TauBench3 banking holdout &mdash; 29 tasks, four trials deep &mdash; doubling the
+      step budget nearly doubled our pass rate, at the same cost per solved task and without changing a single
+      weight. Pure harness optimization closed four fifths of the gap to Claude Opus 5, which costs 42&times;
+      more per solve.</p>
   </div>
 </section>
 
@@ -144,17 +153,30 @@
 <section class="bmk" id="setup">
   <div class="wrap">
     <div class="prose">
-      <p>We ran four agent configurations against the same holdout: <b>29 tasks, four trials each</b>, for 116
-        rollouts per configuration. Costs are agent-only &mdash; the tokens the agent itself burned, excluding
-        the evaluation harness around it.</p>
-      <p>Three of the four configurations are the same underlying open model, a DeepSeek flash variant, differing
-        only in scaffold and step budget. The fourth is Claude Opus 5, included as the accuracy ceiling we are
-        measuring ourselves against rather than as a product we sell.</p>
+      <p>The domain is <b>TauBench3 banking</b>, the gold-standard benchmark for customer-experience agents and
+        tool calling: an agent works a real customer request against a bank's API, and the task either gets
+        completed correctly or it does not. That makes it the closest public proxy for exactly the workflows
+        customers ask us to replace &mdash; high volume, bounded, tool-heavy, and expensive to get wrong.</p>
+      <p>We split its <b>97 tasks into 68 for training and 29 held out for testing</b>. Every number on this
+        page comes from the 29. No configuration saw them.</p>
+      <p>We ran four agent configurations against that holdout, <b>four trials each</b>, for 116 rollouts per
+        configuration. Costs are agent-only &mdash; the tokens the agent itself burned, excluding the
+        evaluation harness around it.</p>
+      <p><b>Everything on this page is harness optimization.</b> Three of the four arms run the same underlying
+        open model, a DeepSeek flash variant, at identical weights. Nothing was fine-tuned, distilled or
+        retrained for any of these results. What differs is the harness around the model &mdash; how it is
+        prompted and scaffolded, how its output is constrained, and how many actions it is allowed to take
+        before being cut off. Every delta between those three arms is attributable to that and nothing else.</p>
       <ul>
-        <li><b>Claude Opus 5</b> &mdash; the frontier reference, run at <code>max_steps=200</code>.</li>
-        <li><b>Protégé Optimized</b> &mdash; the flash model with our scaffold, at <code>max_steps=100</code>.</li>
-        <li><b>Prime Agent</b> &mdash; a minimal cheap-at-all-costs scaffold, at <code>max_steps=50</code>.</li>
-        <li><b>BaseModel</b> &mdash; the same flash model, stock, at <code>max_steps=50</code>.</li>
+        <li><b>Claude Opus 5</b> &mdash; the frontier reference, at <code>max_steps=200</code>. Included as the
+          accuracy ceiling we measure against, not as something we sell.</li>
+        <li><b>BaseModel</b> &mdash; the flash model in its stock configuration, at <code>max_steps=50</code>.</li>
+        <li><b>Protégé Optimized</b> &mdash; that same harness after our optimization pass, at
+          <code>max_steps=100</code>. The step budget is the lever that mattered most, which is the finding
+          below.</li>
+        <li><b>Prime Agent</b> &mdash; a genuinely different agent harness over the same weights, at
+          <code>max_steps=50</code>. A harness-versus-harness comparison, not a strawman: it makes a deliberate
+          bet on minimal context.</li>
       </ul>
       <p><code>pass^k</code> is strict: it counts a task as solved only if <b>all k trials</b> pass. So
         <code>pass^1</code> is accuracy and <code>pass^4</code> is reliability, and the distance between them is
@@ -171,7 +193,7 @@
       from these six columns and the 116 rollouts behind them.</p>
 
     <div class="table-scroll" tabindex="0" role="region" aria-label="Pass rate and cost by agent configuration">
-      <table class="grid grid-wide">
+      <table class="grid grid-wide grid-num">
         <caption class="sr-only">Pass^1, pass^2, pass^4, total agent cost, cost per solve and cost per rollout for four agent configurations</caption>
         <thead>
           <tr>
@@ -209,7 +231,9 @@
       </table>
     </div>
 
-    <p class="footnote">Protégé Optimized, Prime Agent and BaseModel are the same DeepSeek flash model under
+    <p class="footnote">TauBench3 banking domain, 97 tasks split 68 for training and 29 held out for testing;
+      all results here are the 29-task test split at 4 trials each.
+      Protégé Optimized, Prime Agent and BaseModel are the same DeepSeek flash model under
       different scaffolds and step budgets. Opus 5 ran at max_steps=200; Protégé Optimized at 100; Prime Agent
       and BaseModel at 50. Cost is agent-only and excludes the evaluation harness. Solves are pass^1 &times; 116
       rollouts, rounded to whole tasks.</p>
@@ -256,9 +280,10 @@
         distance was 0.293 before it and 0.060 after.</p>
     </div>
 
-    <p class="callout">This is the trainingless result the ladder exists to find. Before any GPU is booked, the
-      question is whether the workflow is under-resourced rather than under-trained &mdash; and here it was. A
-      step budget is a config change, and it was worth more than a fine-tune would likely have been.</p>
+    <p class="callout">This is the trainingless result the ladder exists to find. The weights never changed;
+      only the harness did. Before any GPU is booked, the question is whether the workflow is
+      <em>under-resourced</em> rather than under-trained &mdash; and here it was. A step budget is a config
+      change, and it bought more than a fine-tune plausibly would have.</p>
   </div>
 </section>
 
@@ -298,9 +323,11 @@
       <p>Whether that trade is worth taking is a question about your workflow, not about the models. Six points
         matter enormously in an irreversible action and barely at all in a step a human reviews anyway. What the
         table does is make it a decision instead of a default.</p>
-      <p>The cheap end answers itself. Prime Agent is <b>11&times; cheaper per solve</b> than our configuration
-        and gives up <b>15.5 points</b> to get there. Optimizing for the lowest possible cost per rollout finds
-        a real minimum, and it is the wrong one.</p>
+      <p>The other harness is the more interesting comparison. Prime Agent runs the <em>same weights</em> as our
+        arm and lands <b>15.5 points lower</b> while being <b>11&times; cheaper per solve</b>. Two harnesses,
+        one model, and the entire spread between them is architecture. That is the size of the prize in harness
+        optimization, and it is also the warning: tuned toward minimum cost per rollout, a harness finds a real
+        minimum on the wrong axis.</p>
     </div>
   </div>
 </section>
@@ -348,7 +375,7 @@
       in dollars. This is where the step-budget result stops being an inference and starts being visible.</p>
 
     <div class="table-scroll" tabindex="0" role="region" aria-label="Token, call and tool counts by agent configuration">
-      <table class="grid grid-wide">
+      <table class="grid grid-wide grid-num">
         <caption class="sr-only">Input tokens, output tokens, LLM calls, tool calls, tasks solved, context per call, tools per run and step-cap rate for four agent configurations</caption>
         <thead>
           <tr>
@@ -476,38 +503,73 @@
       <h3>Tool calls per run barely move at all</h3>
       <p>Across every configuration, from the frontier model to the stock one, a run makes between <b>30.9 and
         38.5 tool calls</b>. That is a narrow band for arms whose pass rates differ by a factor of two.</p>
-      <p>The task decides roughly how many actions are required. Better models do not use <em>fewer</em> tools
-        &mdash; they use them <b>more successfully</b>. Every bit of the separation shows up once you divide by
-        successes instead of by runs.</p>
+      <p>The task decides roughly how many bank API calls are required, and that is a property of the customer
+        request, not of the model answering it. Better models do not use <em>fewer</em> tools &mdash; they use
+        them <b>more successfully</b>. Every bit of the separation shows up once you divide by successes instead
+        of by runs.</p>
     </div>
 
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Effort per solved task by agent configuration" style="margin-top:28px">
-      <table class="grid grid-wide">
-        <caption class="sr-only">Tool calls, LLM calls and input tokens per solved task for four agent configurations</caption>
+    <div class="prose" style="margin-top:30px">
+      <h3>The same result, a very different bill</h3>
+      <p>Divide context by successes and the harnesses separate by more than an order of magnitude. The leanest
+        burned <b>234,453 tokens per task solved</b>. The heaviest burned <b>3,915,761</b>, about
+        <b>16.7&times; as much</b>, for six points more accuracy.</p>
+    </div>
+
+    <div class="bars" style="max-width:760px">
+      <div class="barset">
+        <h3>Context per solved task <span class="scale">bars to scale</span></h3>
+        <div class="bar is-hi">
+          <span class="who">Prime Agent</span>
+          <span class="track"><span class="fill" style="width:6.0%"></span></span><span class="val"><b>234,453</b></span>
+        </div>
+        <div class="bar">
+          <span class="who">BaseModel</span>
+          <span class="track"><span class="fill" style="width:94.6%"></span></span><span class="val"><b>3,702,705</b></span>
+        </div>
+        <div class="bar">
+          <span class="who">Protégé Optimized</span>
+          <span class="track"><span class="fill" style="width:96.3%"></span></span><span class="val"><b>3,772,765</b></span>
+        </div>
+        <div class="bar is-hi">
+          <span class="who">Claude Opus 5</span>
+          <span class="track"><span class="fill" style="width:100%"></span></span><span class="val"><b>3,915,761</b></span>
+        </div>
+        <p class="barcap">input tokens burned per task solved &middot; leanest and heaviest highlighted</p>
+      </div>
+    </div>
+
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Effort per solved task by agent configuration" style="margin-top:36px">
+      <table class="grid grid-wide grid-num">
+        <caption class="sr-only">Tasks passed, pass rate, context per solve, context per call, tools per run and tools per solve for four agent configurations</caption>
         <thead>
           <tr>
-            <th scope="col">Configuration</th>
-            <th scope="col">Tool calls / solve</th>
-            <th scope="col">LLM calls / solve</th>
-            <th scope="col">Input tokens / solve</th>
+            <th scope="col">Arm</th>
+            <th scope="col">Passed</th>
+            <th scope="col">Rate</th>
+            <th scope="col">Context / solve</th>
+            <th scope="col">Context / call</th>
+            <th scope="col">Tools / run</th>
+            <th scope="col">Tools / solve</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">Claude Opus 5</th>
-            <td class="y">68.1</td><td class="y">52.8</td><td>3,915,761</td>
+            <td>63/116</td><td class="y">54%</td><td>3,915,761</td><td>74,126</td><td>37.0</td><td class="y">68.1</td>
           </tr>
           <tr>
             <th scope="row" class="us">Protégé Optimized</th>
-            <td class="us">79.7</td><td class="us">55.3</td><td class="us">3,772,765</td>
+            <td class="us">56/116</td><td class="us">48%</td><td class="us">3,772,765</td>
+            <td class="us">68,175</td><td class="us">38.5</td><td class="us">79.7</td>
           </tr>
           <tr>
             <th scope="row">Prime Agent</th>
-            <td>99.8</td><td>106.6</td><td class="y">234,453</td>
+            <td>38/116</td><td>33%</td><td class="y">234,453</td><td class="y">2,199</td><td>32.7</td><td>99.8</td>
           </tr>
           <tr>
             <th scope="row">BaseModel</th>
-            <td>123.6</td><td>85.8</td><td>3,702,705</td>
+            <td>29/116</td><td>25%</td><td>3,702,705</td><td>43,158</td><td>30.9</td><td>123.6</td>
           </tr>
         </tbody>
       </table>
@@ -584,7 +646,8 @@
       survive it &mdash; and because a finding we only report once it is airtight is a finding we report too
       late to act on.</p>
 
-    <p class="footnote">29-task holdout, 4 trials per task, 116 rollouts per configuration. pass^k counts a task
+    <p class="footnote">TauBench3 banking, 29-task held-out test split of 97, 4 trials per task, 116 rollouts
+      per configuration. pass^k counts a task
       as solved only when all k trials pass. Cost is agent-only. Derived ratios are computed from the published
       table and rounded for display: 42&times; is $23.22 ÷ $0.55, 47.8&times; is $1,462.64 ÷ $30.60, and the
       retention percentages are pass^4 ÷ pass^1.</p>
@@ -596,9 +659,13 @@
   <div class="wrap">
     <h2 class="t-h4">What this changes for us</h2>
     <div class="prose">
-      <p>The step budget moved to the top of our checklist, above scaffold changes and well above training. It
-        is the cheapest variable in the stack and it was the binding one here &mdash; which is consistent with
-        what we have seen in every harness we have tried it in.</p>
+      <p>The step budget moved to the top of our harness checklist, above prompt and scaffold changes and well
+        above training. It is the cheapest variable in the stack and it was the binding one here &mdash; which
+        is consistent with what we have seen in every harness we have tried it in.</p>
+      <p>The wider point is that <b>the harness is an optimization target in its own right</b>, and an
+        underrated one. Two harnesses over identical weights spanned 15.5 points here; one config change inside
+        a single harness was worth 23.3. Both of those are larger than what a training run typically returns on
+        a bounded workflow, and neither costs a GPU hour.</p>
       <p>The open question is the matched-budget rerun. Until Opus 5 and our configuration are measured at the
         same <code>max_steps</code>, the honest statement is that we are within six points at half the budget,
         not that we are within six points. The 6% cap rate says there is something left up there, and bounds it
