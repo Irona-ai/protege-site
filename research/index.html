@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research — Protégé</title>
-<meta name="description" content="Measured runs from Protégé on agent step budgets, routing and post-training. Full tables, derived figures that reproduce, and the caveats attached.">
+<meta name="description" content="Measured runs from Protégé on agent harnesses, routing and post-training. Full tables, derived figures that reproduce, and the caveats attached.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://protege.sh/research/">
 <meta property="og:title" content="Protégé Research">
-<meta property="og:description" content="Measured runs on agent step budgets, routing and post-training, with the caveats attached.">
+<meta property="og:description" content="Measured runs on agent harnesses, routing and post-training, with the caveats attached.">
 <meta property="og:image" content="https://protege.sh/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Protégé — eval-driven post-training and LLM routing">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Protégé Research">
-<meta name="twitter:description" content="Measured runs on agent step budgets, routing and post-training, with the caveats attached.">
+<meta name="twitter:description" content="Measured runs on agent harnesses, routing and post-training, with the caveats attached.">
 <meta name="twitter:image" content="https://protege.sh/assets/og.png">
 <meta name="twitter:image:alt" content="Protégé — eval-driven post-training and LLM routing">
 
@@ -43,15 +43,15 @@
       "@id": "https://protege.sh/research/#webpage",
       "url": "https://protege.sh/research/",
       "name": "Protégé Research",
-      "description": "Measured runs on agent step budgets, routing and post-training, with the caveats attached.",
+      "description": "Measured runs on agent harnesses, routing and post-training, with the caveats attached.",
       "isPartOf": {
         "@id": "https://protege.sh/#website"
       },
       "hasPart": [
         {
           "@type": "TechArticle",
-          "headline": "The step budget binds before the model does",
-          "url": "https://protege.sh/research/step-budget/",
+          "headline": "Within six points of Opus 5 on τ³-bench, at 1/40th the cost per solve",
+          "url": "https://protege.sh/research/tau3-bench/",
           "datePublished": "2026-08-11",
           "author": {
             "@type": "Person",
@@ -113,7 +113,7 @@
     <h1 class="t-h2">Research</h1>
     <p class="lede">Runs we thought were worth writing up: what we measured, what it cost, and what we would
       still push back on. Every derived figure reproduces from the table printed with it. Where a run has no
-      spread, or the budgets were not matched, we say so in the piece rather than in a footnote.</p>
+      spread, or the arms were not identically configured, we say so in the piece rather than in a footnote.</p>
   </div>
 </section>
 
@@ -121,14 +121,14 @@
   <div class="wrap">
     <ul class="postlist">
       <li>
-        <a href="step-budget/">
+        <a href="tau3-bench/">
           <span class="pl-meta">11 Aug 2026<br>Agents</span>
           <span>
-            <span class="pl-title">The step budget binds before the model does</span>
-            <span class="pl-dek">On TauBench3 banking, the gold-standard benchmark for CX agents and tool
-              calling: doubling the step budget nearly doubled our pass rate at the same cost per solved task,
-              closing four fifths of the gap to Claude Opus 5 &mdash; which charges 42&times; more per solve.
-              The remaining gap turns out to be consistency, not capability.</span>
+            <span class="pl-title">Within six points of Opus 5 on &#964;&#179;-bench, at 1/40th the cost per solve</span>
+            <span class="pl-dek">On &#964;&#179;-bench banking, the gold-standard benchmark for CX agents and
+              tool calling: Prot&eacute;g&eacute; Optimized scores 0.483 against Opus 5's 0.543 at $0.55 per
+              solved task against $23.22, running the same weights as the base model. The remaining gap turns
+              out to be consistency rather than capability.</span>
           </span>
         </a>
       </li>
