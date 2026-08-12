@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Within six points of Opus 5 on &#964;&#179;-bench, at 1/40th the cost — Protégé</title>
+<meta name="description" content="We trained a 27B open base model on τ³-bench banking, the standard benchmark for CX agents and tool calling. It scores 0.483 pass^1 against Claude Opus 5's 0.543, at $0.55 per solved task against $23.22.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+
+<link rel="canonical" href="https://protege.sh/case-study/tool-use-tau3/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Protégé">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://protege.sh/case-study/tool-use-tau3/">
+<meta property="og:title" content="Within six points of Opus 5 on τ³-bench, at 1/40th the cost">
+<meta property="og:description" content="A trained 27B open model scores 0.483 against Opus 5's 0.543, at $0.55 per solved task against $23.22.">
+<meta property="og:image" content="https://protege.sh/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Protégé — eval-driven post-training and LLM routing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Within six points of Opus 5 on τ³-bench, at 1/40th the cost">
+<meta name="twitter:description" content="A trained 27B open model scores 0.483 against Opus 5's 0.543, at $0.55 per solved task against $23.22.">
+<meta name="twitter:image" content="https://protege.sh/assets/og.png">
+<meta name="twitter:image:alt" content="Protégé — eval-driven post-training and LLM routing">
+<meta property="article:published_time" content="2026-08-11T00:00:00Z">
+<meta property="article:modified_time" content="2026-08-11T00:00:00Z">
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>document.documentElement.className+=" js";setTimeout(function(){if(!window.__protegeReady)document.documentElement.className=document.documentElement.className.replace(" js","")},2500)</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://protege.sh/case-study/tool-use-tau3/#article",
+      "headline": "Within six points of Opus 5 on τ³-bench, at 1/40th the cost",
+      "description": "We trained a 27B open base model on τ³-bench banking, the standard benchmark for CX agents and tool calling. It scores 0.483 pass^1 against Claude Opus 5's 0.543, at $0.55 per solved task against $23.22.",
+      "url": "https://protege.sh/case-study/tool-use-tau3/",
+      "mainEntityOfPage": "https://protege.sh/case-study/tool-use-tau3/",
+      "image": "https://protege.sh/assets/og.png",
+      "datePublished": "2026-08-11",
+      "dateModified": "2026-08-11",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://protege.sh/#organization" },
+      "about": [
+        { "@type": "Thing", "name": "Tool calling" },
+        { "@type": "Thing", "name": "Customer experience automation" },
+        { "@type": "Thing", "name": "LLM post-training" },
+        { "@type": "Thing", "name": "Inference cost reduction" }
+      ],
+      "keywords": "tau3-bench, tau-bench, tool calling, CX agents, banking agents, 27B open model, post-training, inference cost, pass^k"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://protege.sh/" },
+        { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://protege.sh/research/" },
+        { "@type": "ListItem", "position": 3, "name": "Tool use on τ³-bench", "item": "https://protege.sh/case-study/tool-use-tau3/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="navSentinel" aria-hidden="true"></div>
+
+<div class="rail" aria-hidden="true"><span class="rail-orb"></span></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Protégé home">
+      <span class="mark" aria-hidden="true">P</span>
+      <span class="word">Protégé</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="../../#how">Product</a></li>
+        <li><a href="../../research/">Research</a></li>
+        <li><a href="../../team/">About</a></li>
+        <li class="nav-opt"><a href="mailto:tushar@protege.sh">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm" href="https://cal.com/tushar-ironlabs" target="_blank" rel="noopener">Book a call</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="cs">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="post-meta">Tool use &middot; Case study</p>
+    <h1 class="t-h2">Within six points of Opus 5, at <em>1/40th the cost</em>.</h1>
+    <p class="lede">We trained a <b>27B open base model</b> on &#964;&#179;-bench banking, the standard benchmark
+      for customer-experience agents and tool calling. It scores <b>0.483</b> against Claude Opus 5's 0.543, and
+      costs <b>$0.55 per solved task</b> against Opus 5's $23.22.</p>
+
+    <div class="metrics">
+      <div>
+        <p class="m-k">Cost</p>
+        <p class="m-v">1/40</p>
+        <p class="m-n">of Opus 5&rsquo;s cost per solved task</p>
+      </div>
+      <div>
+        <p class="m-k">Quality</p>
+        <p class="m-v">+93%</p>
+        <p class="m-n">over the 27B base model</p>
+      </div>
+      <div>
+        <p class="m-k">Accuracy</p>
+        <p class="m-v">89%</p>
+        <p class="m-n">of Opus 5&rsquo;s pass^1</p>
+      </div>
+    </div>
+
+    <dl class="dataset">
+      <div><dt>Benchmark</dt><dd>&#964;&#179;-bench banking</dd></div>
+      <div><dt>Split</dt><dd>68 train / 29 held out</dd></div>
+      <div><dt>Trials</dt><dd>4 per task</dd></div>
+      <div><dt>Rollouts</dt><dd>116 per arm</dd></div>
+      <div><dt>Trained</dt><dd>27B open base</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ── RESULT ─────────────────────────────────────────────────────────────── -->
+<section class="bmk" id="result">
+  <div class="wrap">
+    <h2 class="t-h4">The result</h2>
+
+    <div class="bars">
+      <div class="barset">
+        <h3>pass^1, 29 held-out tasks <span class="scale">bars run 0.00 to 0.60</span></h3>
+        <div class="bar">
+          <span class="who">Claude Opus 5</span>
+          <span class="track"><span class="fill" style="width:90.5%"></span></span><span class="val"><b>0.543</b></span>
+        </div>
+        <div class="bar is-us">
+          <span class="who">Protégé 27B</span>
+          <span class="track"><span class="fill" style="width:80.5%"></span></span><span class="val"><b>0.483</b></span>
+        </div>
+        <div class="bar">
+          <span class="who">Prime Agent</span>
+          <span class="track"><span class="fill" style="width:54.7%"></span></span><span class="val"><b>0.328</b></span>
+        </div>
+        <div class="bar">
+          <span class="who">27B base</span>
+          <span class="track"><span class="fill" style="width:41.7%"></span></span><span class="val"><b>0.250</b></span>
+        </div>
+        <p class="barcap">strict pass^k: a task counts only when all k trials pass</p>
+      </div>
+
+      <div class="barset">
+        <h3>Cost per solved task <span class="scale">linear scale, bars to scale</span></h3>
+        <div class="bar">
+          <span class="who">Claude Opus 5</span>
+          <span class="track"><span class="fill" style="width:100%"></span></span><span class="val"><b>$23.22</b></span>
+        </div>
+        <div class="bar is-us">
+          <span class="who">Protégé 27B</span>
+          <span class="track"><span class="fill" style="width:2.4%"></span></span><span class="val"><b>$0.55</b></span>
+        </div>
+        <div class="bar">
+          <span class="who">27B base</span>
+          <span class="track"><span class="fill" style="width:2.3%"></span></span><span class="val"><b>$0.54</b></span>
+        </div>
+        <div class="bar">
+          <span class="who">Prime Agent</span>
+          <span class="track"><span class="fill" style="width:0.2%"></span></span><span class="val"><b>$0.05</b></span>
+        </div>
+        <p class="barcap">agent-only cost, excluding the evaluation harness</p>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:34px">
+      <p>Training took the 27B from <b>0.250 to 0.483</b>, and cost per solved task moved one cent, from $0.54
+        to $0.55. The run costs more, and it solves proportionally more, so the two cancel.</p>
+      <p>Against the frontier that is four fifths of the distance closed, for <b>47.8&times; less</b> total
+        spend: $30.60 against $1,462.64.</p>
+    </div>
+
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Pass rate and cost by arm">
+      <table class="grid grid-wide grid-num">
+        <caption class="sr-only">Pass^1, pass^2, pass^4, total agent cost, cost per solve and cost per rollout by arm</caption>
+        <thead>
+          <tr>
+            <th scope="col">Arm</th><th scope="col">pass^1</th><th scope="col">pass^2</th><th scope="col">pass^4</th>
+            <th scope="col">Agent $</th><th scope="col">$/solve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Claude Opus 5</th>
+            <td class="y">0.543</td><td class="y">0.420</td><td class="y">0.345</td>
+            <td>$1,462.64</td><td>$23.22</td>
+          </tr>
+          <tr>
+            <th scope="row" class="us">Protégé 27B</th>
+            <td class="us">0.483</td><td class="us">0.356</td><td class="us">0.241</td>
+            <td class="us">$30.60</td><td class="us">$0.55</td>
+          </tr>
+          <tr>
+            <th scope="row">Prime Agent</th>
+            <td>0.328</td><td>0.236</td><td>0.143</td>
+            <td>$1.74</td><td class="y">$0.05</td>
+          </tr>
+          <tr>
+            <th scope="row">27B base</th>
+            <td>0.250</td><td>0.190</td><td>0.138</td>
+            <td>$15.76</td><td>$0.54</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footnote">Protégé 27B is the trained model. The 27B base is the same model untrained. Prime Agent
+      is a different agent harness over the base weights. Opus 5 ran at max_steps=200, Protégé 27B at 100,
+      Prime Agent and the base at 50. Solves are pass^1 &times; 116 rollouts, rounded to whole tasks: 63, 56, 38 and 29. Cost per rollout is agent $ &divide; 116.</p>
+  </div>
+</section>
+
+<!-- ── COST OF CONTEXT ────────────────────────────────────────────────────── -->
+<section class="bmk" id="effort">
+  <div class="wrap">
+    <h2 class="t-h4">Where the money goes</h2>
+    <p class="bmk-sub">The same 116 rollouts per arm, counted in tokens and calls rather than dollars.</p>
+
+    <div class="bars">
+      <div class="barset">
+        <h3>Context per solved task <span class="scale">bars to scale</span></h3>
+        <div class="bar">
+          <span class="who">Prime Agent</span>
+          <span class="track"><span class="fill" style="width:6.0%"></span></span><span class="val"><b>234,453</b></span>
+        </div>
+        <div class="bar">
+          <span class="who">27B base</span>
+          <span class="track"><span class="fill" style="width:94.6%"></span></span><span class="val"><b>3,702,705</b></span>
+        </div>
+        <div class="bar is-us">
+          <span class="who">Protégé 27B</span>
+          <span class="track"><span class="fill" style="width:96.3%"></span></span><span class="val"><b>3,772,765</b></span>
+        </div>
+        <div class="bar">
+          <span class="who">Claude Opus 5</span>
+          <span class="track"><span class="fill" style="width:100%"></span></span><span class="val"><b>3,915,761</b></span>
+        </div>
+        <p class="barcap">input tokens burned per task solved</p>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <p>Prime Agent is <b>16.7&times; leaner</b> than Opus 5 on context per solve and lands 15.5 points lower.
+        Optimizing for the cheapest rollout finds a real minimum, on the wrong axis.</p>
+    </div>
+
+    <div class="bars bars-2">
+      <div class="barset">
+        <h3>Input tokens <span class="scale">bars to scale</span></h3>
+        <div class="bar"><span class="who">Claude Opus 5</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val"><b>246.7M</b></span></div>
+        <div class="bar is-us"><span class="who">Protégé 27B</span><span class="track"><span class="fill" style="width:85.6%"></span></span><span class="val"><b>211.3M</b></span></div>
+        <div class="bar"><span class="who">27B base</span><span class="track"><span class="fill" style="width:43.5%"></span></span><span class="val"><b>107.4M</b></span></div>
+        <div class="bar"><span class="who">Prime Agent</span><span class="track"><span class="fill" style="width:3.6%"></span></span><span class="val"><b>8.9M</b></span></div>
+      </div>
+      <div class="barset">
+        <h3>Output tokens <span class="scale">bars to scale</span></h3>
+        <div class="bar"><span class="who">Claude Opus 5</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val"><b>3.85M</b></span></div>
+        <div class="bar is-us"><span class="who">Protégé 27B</span><span class="track"><span class="fill" style="width:94.4%"></span></span><span class="val"><b>3.63M</b></span></div>
+        <div class="bar"><span class="who">27B base</span><span class="track"><span class="fill" style="width:67.3%"></span></span><span class="val"><b>2.59M</b></span></div>
+        <div class="bar"><span class="who">Prime Agent</span><span class="track"><span class="fill" style="width:45.8%"></span></span><span class="val"><b>1.76M</b></span></div>
+      </div>
+      <div class="barset">
+        <h3>LLM calls <span class="scale">bars to scale</span></h3>
+        <div class="bar"><span class="who">Prime Agent</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val"><b>4,050</b></span></div>
+        <div class="bar"><span class="who">Claude Opus 5</span><span class="track"><span class="fill" style="width:82.2%"></span></span><span class="val"><b>3,328</b></span></div>
+        <div class="bar is-us"><span class="who">Protégé 27B</span><span class="track"><span class="fill" style="width:76.5%"></span></span><span class="val"><b>3,099</b></span></div>
+        <div class="bar"><span class="who">27B base</span><span class="track"><span class="fill" style="width:61.4%"></span></span><span class="val"><b>2,488</b></span></div>
+      </div>
+      <div class="barset">
+        <h3>Tool calls <span class="scale">bars to scale</span></h3>
+        <div class="bar is-us"><span class="who">Protégé 27B</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val"><b>4,462</b></span></div>
+        <div class="bar"><span class="who">Claude Opus 5</span><span class="track"><span class="fill" style="width:96.1%"></span></span><span class="val"><b>4,289</b></span></div>
+        <div class="bar"><span class="who">Prime Agent</span><span class="track"><span class="fill" style="width:85.0%"></span></span><span class="val"><b>3,793</b></span></div>
+        <div class="bar"><span class="who">27B base</span><span class="track"><span class="fill" style="width:80.3%"></span></span><span class="val"><b>3,585</b></span></div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:34px">
+      <p>Tool calls per run barely move: <b>30.9 to 38.5</b> across every arm. The customer request decides how
+        many bank API calls are needed, not the model answering it. Better models do not use fewer tools, they
+        use them more successfully.</p>
+      <p>Per solved task the trained 27B is near parity with the frontier: 4.7% more LLM calls, 17% more tool
+        calls, 3.7% fewer input tokens. It is not doing more work per win, it simply wins less often.</p>
+    </div>
+
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Effort per solved task by arm">
+      <table class="grid grid-wide grid-num">
+        <caption class="sr-only">Pass rate, context per solve, context per call, tools per solve and step-cap rate by arm</caption>
+        <thead>
+          <tr>
+            <th scope="col">Arm</th><th scope="col">Rate</th>
+            <th scope="col">Context / solve</th><th scope="col">Context / call</th>
+            <th scope="col">Tools / solve</th><th scope="col">Capped</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Claude Opus 5</th>
+            <td class="y">54%</td><td>3,915,761</td><td>74,126</td><td class="y">68.1</td><td class="y">0%</td>
+          </tr>
+          <tr>
+            <th scope="row" class="us">Protégé 27B</th>
+            <td class="us">48%</td><td class="us">3,772,765</td><td class="us">68,175</td>
+            <td class="us">79.7</td><td class="us">6%</td>
+          </tr>
+          <tr>
+            <th scope="row">Prime Agent</th>
+            <td>33%</td><td class="y">234,453</td><td class="y">2,199</td><td>99.8</td><td>31%</td>
+          </tr>
+          <tr>
+            <th scope="row">27B base</th>
+            <td>25%</td><td>3,702,705</td><td>43,158</td><td>123.6</td><td>55%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footnote">Context per call is input tokens &divide; LLM calls. Tools per run, 37.0, 38.5, 32.7
+      and 30.9, is tool calls &divide; 116 rollouts. Capped is the share of rollouts that stopped before
+      finishing.</p>
+  </div>
+</section>
+
+<!-- ── RELIABILITY ────────────────────────────────────────────────────────── -->
+<section class="bmk" id="reliability">
+  <div class="wrap">
+    <h2 class="t-h4">The gap is consistency, not capability</h2>
+
+    <div class="kv">
+      <div>
+        <p class="k">Opus 5 retains 63.5%</p>
+        <p class="v">0.543 at k=1 to 0.345 at k=4. What it can solve, it usually solves every time.</p>
+      </div>
+      <div>
+        <p class="k">Protégé 27B retains 49.9%</p>
+        <p class="v">0.483 to 0.241. Half of what we solve once, we do not solve four times out of four.</p>
+      </div>
+      <div>
+        <p class="k">So the gap widens with k</p>
+        <p class="v">6.0 points at k=1, 6.4 at k=2, 10.4 at k=4.</p>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <p>The remaining deficit is mostly variance. The tasks are largely within reach and we do not reach them
+        dependably, which is the next thing training has to fix.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── METHOD ─────────────────────────────────────────────────────────────── -->
+<section class="bmk" id="method">
+  <div class="wrap">
+    <h2 class="t-h4">How it was trained</h2>
+
+    <div class="prose">
+      <p>Production traces from <b>Qwen-3.8-Max, Kimi K3 and Claude Opus 5</b> distil into the 27B through a
+        black-box on-policy distillation approach built for long-horizon tasks, where one episode runs to dozens
+        of tool calls and the reward only arrives at the end.</p>
+      <p>Black-box because it needs no weights, no logits and no gradients from any teacher, only their
+        trajectories. That is what makes a frontier API usable as a teacher for a model you end up owning.</p>
+      <p>Evaluation is closed-loop against the same tool surface the agent meets in production, on the 29 tasks
+        held out of training. Nothing on this page is scored on a trajectory the model was trained on.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CAVEATS ────────────────────────────────────────────────────────────── -->
+<section class="bmk" id="caveats">
+  <div class="wrap">
+    <h2 class="t-h4">What we would push back on</h2>
+
+    <div class="kv">
+      <div>
+        <p class="k">The arms are not identically configured</p>
+        <p class="v">Opus 5 ran with a larger step allowance and never reached it. We reach ours on 6% of
+          rollouts, so the 6.0-point gap is measured against an arm that was never constrained.</p>
+      </div>
+      <div>
+        <p class="k">Opus 5's cost is a reported field</p>
+        <p class="v">$1,462.64 comes from the trace's own cost field rather than tokens priced by hand. If its
+          pricing assumptions differ from current rates, the 1/40 moves with it.</p>
+      </div>
+      <div>
+        <p class="k">There are no spreads here</p>
+        <p class="v">This run produced no standard deviations, so none are printed. Four trials over 29 tasks is
+          a small sample. Treat the ordering as informative and the decimals as provisional.</p>
+      </div>
+    </div>
+
+    <p class="callout">The third one is what we would attack first if someone else published this table. It is
+      here anyway, because a finding we only report once it is airtight is one we report too late to act on.</p>
+
+    <div class="endcta">
+      <h3>In private preview, a few design partners at a time.</h3>
+      <p class="endcta-body">The fit: a production workflow where cost or latency is starting to hurt, and the
+        people who know what good looks like are not on an ML team.</p>
+      <a class="btn btn-primary" href="https://cal.com/tushar-ironlabs" target="_blank" rel="noopener">Book a call</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="../../" aria-label="Protégé home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="word">Protégé</span>
+      </a>
+      <p>A protégé learns the master's job, then does it better and cheaper. We find the repeated part of your work and hand it back as a model you own.</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="../../#how">How it works</a></li>
+          <li><a href="../../#method">The ladder</a></li>
+          <li><a href="../../benchmarks/">Benchmarks</a></li>
+          <li><a href="../../research/">Research</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:tushar@protege.sh">tushar@protege.sh</a></li>
+          <li><a href="https://cal.com/tushar-ironlabs" target="_blank" rel="noopener">Book a call</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <div class="foot-base">
+      <span class="foot-place">&copy; 2026 Protégé<br>New York City</span>
+      <span class="foot-status">Agent-Finetuning <span class="pill pill-beta">Beta</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

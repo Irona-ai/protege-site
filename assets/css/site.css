@@ -1591,12 +1591,6 @@ table.grid {
   .bars-2 .bar { grid-template-columns: minmax(0, 104px) minmax(0, 1fr) max-content; gap: 10px; }
 }
 
-/* A bar called out as the notable one — the cheapest or the most expensive —
-   without claiming it is ours. .is-us is for our arm; .is-hi is for whichever
-   end of the range the sentence above is pointing at. */
-.bar.is-hi .fill { background: var(--heat-100); }
-.bar.is-hi .who { font-weight: 600; }
-
 /* Axis caption under a chart, naming the unit the bars are in. */
 .barcap {
   margin-top: 14px;
@@ -1674,6 +1668,129 @@ table.grid {
   .kv > div { padding-right: 0; }
   .kv > div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--border-faint); }
 }
+
+/* --------------------------------------------------------------------------
+   CASE STUDY — one column, one axis
+   -------------------------------------------------------------------------- */
+
+/* Everything in a case study shares ONE measure and ONE left edge: prose,
+   charts, tables, callouts. The earlier version had prose at 68ch, charts at
+   880px and tables at full width, which read as three different centres down
+   the page. Wide tables scroll inside .table-scroll rather than break out. */
+.cs { --measure: 760px; }
+.cs .wrap > *,
+.cs .prose,
+.cs .bars,
+.cs .kv,
+.cs .callout,
+.cs .footnote,
+.cs .table-scroll,
+.cs .metrics,
+.cs .dataset { max-width: var(--measure); margin-inline: auto; }
+.cs .prose { max-width: var(--measure); }
+.cs .bars { max-width: var(--measure); }
+/* .bmk caps its h2 at 22ch. Inside a centred column that makes the heading a
+   narrow centred box sitting off the column's left edge, which reads as broken
+   alignment. Every block shares the one measure and the one left edge. */
+.cs .bmk > .wrap > h2 { max-width: var(--measure); }
+.cs .bmk-sub { max-width: var(--measure); }
+/* Six columns fit the measure once the cells stop reserving desktop padding.
+   Below the measure the table scrolls inside .table-scroll as usual. */
+.cs .grid-wide { min-width: 660px; }
+.cs .grid-wide th, .cs .grid-wide td { padding-inline: 12px; }
+.cs .kv > div { padding-right: 18px; }
+.cs .kv > div + div { padding-left: 18px; }
+
+/* The scroll rail. A progress indicator earns its motion: it tells you how far
+   through a long data piece you are. Driven by a scroll-driven animation, so
+   there is no scroll listener and no per-frame JS. Where the browser lacks
+   scroll timelines the rail still draws and the orb rests at the top. */
+.rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: max(24px, calc(50% - 500px));
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--border-muted) 8%,
+              var(--border-muted) 92%, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+.rail-orb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--heat-100);
+  box-shadow: 0 0 0 5px var(--heat-12), 0 0 16px 3px rgba(250, 93, 25, .34);
+}
+@supports (animation-timeline: scroll()) {
+  .rail-orb {
+    animation: rail-run linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes rail-run {
+  from { transform: translateY(4px); }
+  to   { transform: translateY(calc(100dvh - 13px)); }
+}
+@media (prefers-reduced-motion: reduce) { .rail-orb { animation: none; } }
+@media (max-width: 1180px) { .rail { display: none; } }
+
+/* Headline metrics. Three tiles, one hairline frame, mono labels, display
+   numerals in heat. Numerals only: no sentences inside a tile. */
+.metrics {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border-muted);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.metrics > div { padding: 26px 24px 24px; }
+.metrics > div + div { border-left: 1px solid var(--border-faint); }
+.metrics .m-k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.metrics .m-v {
+  margin-top: 14px;
+  font-size: clamp(34px, 4.4vw, 48px);
+  line-height: 1;
+  letter-spacing: -.035em;
+  font-weight: 700;
+  color: var(--heat-100);
+  font-variant-numeric: tabular-nums;
+}
+.metrics .m-n { margin-top: 12px; font-size: 13px; line-height: 19px; color: var(--text-2); }
+@media (max-width: 720px) {
+  .metrics { grid-template-columns: 1fr; }
+  .metrics > div + div { border-left: none; border-top: 1px solid var(--border-faint); }
+}
+
+/* Dataset provenance, stated once, up top, before any result. */
+.dataset {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border-faint);
+}
+.dataset > div { padding: 16px 18px 14px 0; }
+.dataset dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.dataset dd { margin: 7px 0 0; font-size: 14px; line-height: 20px; font-weight: 550; }
 
 /* --------------------------------------------------------------------------
    RESEARCH — index list and post body
