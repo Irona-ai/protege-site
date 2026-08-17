@@ -286,10 +286,11 @@ section.tight { padding-block: clamp(48px, 6vw, 72px); }
   letter-spacing: -.02em;
 }
 
-/* Three short items fit a phone once the wordmark steps aside — and only three.
-   Adding Research made a fourth, which pushed the CTA off-screen at 390px, so
-   Contact drops out here. It is a mailto that is also in every footer, and the
-   CTA next to it covers the same intent. If you add a nav item, re-measure. */
+/* Three short items fit a phone once the wordmark steps aside, and only three.
+   Measured at 390px: a fourth pushes the CTA off-screen. Contact and About both
+   carry .nav-opt and drop out here, leaving Product, Docs and Research, which
+   are the three a first-time visitor on a phone actually wants. Both remain in
+   every footer. If you add a nav item, re-measure at 390 before assuming. */
 @media (max-width: 700px) {
   .nav-links { gap: 16px; font-size: 13px; }
   .nav .wrap { gap: 12px; }
