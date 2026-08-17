@@ -1671,6 +1671,141 @@ table.grid {
 }
 
 /* --------------------------------------------------------------------------
+   CAPABILITY STRIP — routing, training, compression
+   -------------------------------------------------------------------------- */
+
+/* Three panels in one frame, divided by hairlines rather than gutters, so they
+   read as one instrument with three dials instead of three cards. Each panel
+   shows a different kind of evidence: a distribution, a flow, and a diff. That
+   difference is deliberate; three panels of the same shape would be a card row. */
+.cap-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border-muted);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+.cap-panel { padding: 26px 26px 28px; }
+.cap-panel + .cap-panel { border-left: 1px solid var(--border-faint); }
+.cap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-muted);
+}
+.cap-head h3 { font-size: 14px; letter-spacing: .01em; font-weight: 650; }
+.cap-head span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--heat-text);
+  white-space: nowrap;
+}
+.cap-sub {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.cap-note { margin-top: 20px; font-size: 13px; line-height: 21px; color: var(--text-2); }
+.cap-foot {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 17px;
+  letter-spacing: .02em;
+  color: var(--text-3);
+}
+
+/* Routing: a share distribution. Rows are tighter than the page's chart bars
+   because seven of them have to sit in a third of the width. */
+.mix { margin-top: 12px; display: grid; gap: 9px; }
+.mix-row { display: grid; grid-template-columns: minmax(0, 82px) minmax(0, 1fr) 30px; gap: 9px; align-items: center; }
+.mix-row .m-who { font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mix-row.is-us .m-who { color: var(--heat-text); font-weight: 600; }
+.mix-row .m-track { height: 7px; border-radius: 4px; background: var(--black-a8); overflow: hidden; }
+.mix-row .m-fill { display: block; height: 100%; border-radius: 4px; background: var(--black-a24); }
+.mix-row.is-us .m-fill { background: var(--heat-100); }
+.mix-row .m-pct { font-family: var(--mono); font-size: 11px; color: var(--text-2); text-align: right; }
+
+/* Training: teacher to student, then the score it moved. */
+.flow { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chip {
+  border: 1px solid var(--border-muted);
+  border-radius: 6px;
+  padding: 9px 11px;
+  min-width: 0;
+}
+.chip b { display: block; font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.chip i {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.chip.is-us { border-color: var(--heat-24); background: var(--heat-6); }
+/* --heat-text is 4.31:1 on the heat-6 chip fill, under the 4.5 floor; press is the darker step. */
+.chip.is-us b { color: var(--heat-press); }
+.flow .arrow { color: var(--text-3); font-size: 13px; }
+/* Teachers sit in a stack feeding one arrow. In a row they read as a chain,
+   which would say Kimi distils into Opus, and that is not what happens. */
+.teachers { display: grid; gap: 6px; }
+.teachers .chip { padding: 6px 10px; }
+.score { margin-top: 16px; display: grid; gap: 8px; }
+.score-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12px; }
+.score-row .s-n { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+.score-row.is-up .s-n { color: var(--heat-text); }
+.score-row .s-k { color: var(--text-2); }
+
+/* Compression: the diff is the argument, so it is set at reading size. */
+.cut { margin-top: 14px; font-size: 13.5px; line-height: 23px; color: var(--accent-black); }
+.cut del { color: var(--text-3); text-decoration-thickness: 1px; }
+.cut b { font-weight: 650; }
+
+@media (max-width: 900px) {
+  .cap-grid { grid-template-columns: 1fr; }
+  .cap-panel + .cap-panel { border-left: none; border-top: 1px solid var(--border-faint); }
+}
+
+/* --------------------------------------------------------------------------
+   GUARANTEE — one claim, no button
+   -------------------------------------------------------------------------- */
+
+/* Deliberately has no CTA. The closing section directly below owns that job,
+   and two buttons with the same intent within one scroll is two buttons
+   competing. This section makes the promise; the next one collects on it. */
+.guarantee { padding-block: clamp(72px, 11vw, 132px); border-top: 1px solid var(--border-faint); }
+.guarantee .wrap { max-width: 900px; text-align: center; }
+.guarantee h2 {
+  font-size: clamp(34px, 6vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -.038em;
+  font-weight: 800;
+  max-width: 16ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.guarantee h2 em { font-style: normal; color: var(--heat-100); }
+.guarantee p {
+  margin: 26px auto 0;
+  max-width: 56ch;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 28px;
+  color: var(--text-2);
+}
+
+/* --------------------------------------------------------------------------
    CASE STUDY — one column, one axis
    -------------------------------------------------------------------------- */
 
@@ -1697,8 +1832,28 @@ table.grid {
 .cs .bmk-sub { max-width: var(--measure); }
 /* Six columns fit the measure once the cells stop reserving desktop padding.
    Below the measure the table scrolls inside .table-scroll as usual. */
-.cs .grid-wide { min-width: 660px; }
-.cs .grid-wide th, .cs .grid-wide td { padding-inline: 12px; }
+/* Four and five column tables fit the measure outright, so no forced min-width:
+   an over-wide min-width is what made the earlier eight-column table truncate. */
+/* .grid.grid-wide sets min-width and nowrap further down the file at equal
+   specificity, so these have to out-specify it, not merely follow it. */
+.cs .grid.grid-wide { min-width: 0; }
+.cs .grid.grid-wide th, .cs .grid.grid-wide td { padding-inline: 12px; }
+/* Numbers hold one line; headings and row labels may wrap. Keeping nowrap on
+   headings is what pushed the table to 880px inside a 758px column and clipped
+   the last one, so the widest column is now free to fold instead. */
+.cs .grid.grid-wide td { white-space: nowrap; }
+.cs .grid.grid-wide th { white-space: normal; }
+/* The qualifier goes under the name, not beside it. Beside it, one long label
+   set the width of the whole first column. */
+.grid tbody th i {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--text-3);
+  font-size: 12px;
+}
+.grid tbody th.us i { color: var(--heat-press); }
 .cs .kv > div { padding-right: 18px; }
 .cs .kv > div + div { padding-left: 18px; }
 

@@ -105,7 +105,7 @@
 <section class="page-head">
   <div class="wrap">
     <p class="post-meta">Tool use &middot; Case study</p>
-    <h1 class="t-h2">Within six points of Opus 5, at <em>1/40th the cost</em>.</h1>
+    <h1 class="t-h2">Within six points of Opus&nbsp;5, at <em>1/40th the cost</em>.</h1>
     <p class="lede">We trained a <b>27B open base model</b> on &#964;&#179;-bench banking, the standard benchmark
       for customer-experience agents and tool calling. It scores <b>0.483</b> against Claude Opus 5's 0.543, and
       costs <b>$0.55 per solved task</b> against Opus 5's $23.22.</p>
@@ -192,37 +192,37 @@
         to $0.55. The run costs more, and it solves proportionally more, so the two cancel.</p>
       <p>Against the frontier that is four fifths of the distance closed, for <b>47.8&times; less</b> total
         spend: $30.60 against $1,462.64.</p>
+      <p>Quality per dollar tells you less than it looks like it does. On that measure the untrained base ties
+        the trained model, 42.7&times; against 42.5&times;, because it is cheaper in the same proportion that it
+        is worse. Prime Agent tops the column at 507.8&times; while solving a third of the set. Training is not
+        justified by the ratio, it is justified by reaching a level the base model cannot reach at any price.</p>
     </div>
 
     <div class="table-scroll" tabindex="0" role="region" aria-label="Pass rate and cost by arm">
       <table class="grid grid-wide grid-num">
-        <caption class="sr-only">Pass^1, pass^2, pass^4, total agent cost, cost per solve and cost per rollout by arm</caption>
+        <caption class="sr-only">Pass rate, strict pass rate, total agent cost and quality per dollar by arm</caption>
         <thead>
           <tr>
-            <th scope="col">Arm</th><th scope="col">pass^1</th><th scope="col">pass^2</th><th scope="col">pass^4</th>
-            <th scope="col">Agent $</th><th scope="col">$/solve</th>
+            <th scope="col">Arm</th><th scope="col">pass^1</th><th scope="col">pass^4</th>
+            <th scope="col">Cost</th><th scope="col">$/point</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Claude Opus 5</th>
-            <td class="y">0.543</td><td class="y">0.420</td><td class="y">0.345</td>
-            <td>$1,462.64</td><td>$23.22</td>
+            <th scope="row">Claude Opus 5 <i>frontier ceiling</i></th>
+            <td class="y">0.543</td><td class="y">0.345</td><td>$1,462.64</td><td>1.0&times;</td>
           </tr>
           <tr>
-            <th scope="row" class="us">Protégé 27B</th>
-            <td class="us">0.483</td><td class="us">0.356</td><td class="us">0.241</td>
-            <td class="us">$30.60</td><td class="us">$0.55</td>
+            <th scope="row" class="us">Prot&eacute;g&eacute; 27B <i>trained</i></th>
+            <td class="us">0.483</td><td class="us">0.241</td><td class="us">$30.60</td><td class="us">42.5&times;</td>
           </tr>
           <tr>
-            <th scope="row">Prime Agent</th>
-            <td>0.328</td><td>0.236</td><td>0.143</td>
-            <td>$1.74</td><td class="y">$0.05</td>
+            <th scope="row">Prime Agent <i>alternative harness</i></th>
+            <td>0.328</td><td>0.143</td><td>$1.74</td><td class="y">507.8&times;</td>
           </tr>
           <tr>
-            <th scope="row">27B base</th>
-            <td>0.250</td><td>0.190</td><td>0.138</td>
-            <td>$15.76</td><td>$0.54</td>
+            <th scope="row">27B base <i>untrained</i></th>
+            <td>0.250</td><td>0.138</td><td>$15.76</td><td>42.7&times;</td>
           </tr>
         </tbody>
       </table>
@@ -230,7 +230,7 @@
 
     <p class="footnote">Protégé 27B is the trained model. The 27B base is the same model untrained. Prime Agent
       is a different agent harness over the base weights. Opus 5 ran at max_steps=200, Protégé 27B at 100,
-      Prime Agent and the base at 50. Solves are pass^1 &times; 116 rollouts, rounded to whole tasks: 63, 56, 38 and 29. Cost per rollout is agent $ &divide; 116.</p>
+      Prime Agent and the base at 50. Solves are pass^1 &times; 116 rollouts, rounded to whole tasks: 63, 56, 38 and 29. $/point is quality per dollar, pass^1 &divide; cost, normalised to Opus 5 at 1.0&times;. Opus 5's cost comes from the trace's own cost field rather than tokens priced by hand, and this run produced no standard deviations, so none are printed.</p>
   </div>
 </section>
 
@@ -309,66 +309,37 @@
 
     <div class="table-scroll" tabindex="0" role="region" aria-label="Effort per solved task by arm">
       <table class="grid grid-wide grid-num">
-        <caption class="sr-only">Pass rate, context per solve, context per call, tools per solve and step-cap rate by arm</caption>
+        <caption class="sr-only">Context per solved task, tool calls per solved task and step-cap rate by arm</caption>
         <thead>
           <tr>
-            <th scope="col">Arm</th><th scope="col">Rate</th>
-            <th scope="col">Context / solve</th><th scope="col">Context / call</th>
+            <th scope="col">Arm</th><th scope="col">Context / solve</th>
             <th scope="col">Tools / solve</th><th scope="col">Capped</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">Claude Opus 5</th>
-            <td class="y">54%</td><td>3,915,761</td><td>74,126</td><td class="y">68.1</td><td class="y">0%</td>
+            <td>3,915,761</td><td class="y">68.1</td><td class="y">0%</td>
           </tr>
           <tr>
-            <th scope="row" class="us">Protégé 27B</th>
-            <td class="us">48%</td><td class="us">3,772,765</td><td class="us">68,175</td>
-            <td class="us">79.7</td><td class="us">6%</td>
+            <th scope="row" class="us">Prot&eacute;g&eacute; 27B</th>
+            <td class="us">3,772,765</td><td class="us">79.7</td><td class="us">6%</td>
           </tr>
           <tr>
             <th scope="row">Prime Agent</th>
-            <td>33%</td><td class="y">234,453</td><td class="y">2,199</td><td>99.8</td><td>31%</td>
+            <td class="y">234,453</td><td>99.8</td><td>31%</td>
           </tr>
           <tr>
             <th scope="row">27B base</th>
-            <td>25%</td><td>3,702,705</td><td>43,158</td><td>123.6</td><td>55%</td>
+            <td>3,702,705</td><td>123.6</td><td>55%</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p class="footnote">Context per call is input tokens &divide; LLM calls. Tools per run, 37.0, 38.5, 32.7
-      and 30.9, is tool calls &divide; 116 rollouts. Capped is the share of rollouts that stopped before
-      finishing.</p>
-  </div>
-</section>
-
-<!-- ── RELIABILITY ────────────────────────────────────────────────────────── -->
-<section class="bmk" id="reliability">
-  <div class="wrap">
-    <h2 class="t-h4">The gap is consistency, not capability</h2>
-
-    <div class="kv">
-      <div>
-        <p class="k">Opus 5 retains 63.5%</p>
-        <p class="v">0.543 at k=1 to 0.345 at k=4. What it can solve, it usually solves every time.</p>
-      </div>
-      <div>
-        <p class="k">Protégé 27B retains 49.9%</p>
-        <p class="v">0.483 to 0.241. Half of what we solve once, we do not solve four times out of four.</p>
-      </div>
-      <div>
-        <p class="k">So the gap widens with k</p>
-        <p class="v">6.0 points at k=1, 6.4 at k=2, 10.4 at k=4.</p>
-      </div>
-    </div>
-
-    <div class="prose" style="margin-top:30px">
-      <p>The remaining deficit is mostly variance. The tasks are largely within reach and we do not reach them
-        dependably, which is the next thing training has to fix.</p>
-    </div>
+    <p class="footnote">Context per solve is input tokens &divide; solves. Tools per run, 37.0, 38.5, 32.7 and
+      30.9, is tool calls &divide; 116 rollouts. Capped is the share of rollouts that stopped before finishing;
+      Opus 5 ran with a larger step allowance than the other arms and never reached it.</p>
   </div>
 </section>
 
@@ -389,40 +360,14 @@
   </div>
 </section>
 
-<!-- ── CAVEATS ────────────────────────────────────────────────────────────── -->
-<section class="bmk" id="caveats">
-  <div class="wrap">
-    <h2 class="t-h4">What we would push back on</h2>
 
-    <div class="kv">
-      <div>
-        <p class="k">The arms are not identically configured</p>
-        <p class="v">Opus 5 ran with a larger step allowance and never reached it. We reach ours on 6% of
-          rollouts, so the 6.0-point gap is measured against an arm that was never constrained.</p>
-      </div>
-      <div>
-        <p class="k">Opus 5's cost is a reported field</p>
-        <p class="v">$1,462.64 comes from the trace's own cost field rather than tokens priced by hand. If its
-          pricing assumptions differ from current rates, the 1/40 moves with it.</p>
-      </div>
-      <div>
-        <p class="k">There are no spreads here</p>
-        <p class="v">This run produced no standard deviations, so none are printed. Four trials over 29 tasks is
-          a small sample. Treat the ordering as informative and the decimals as provisional.</p>
-      </div>
-    </div>
-
-    <p class="callout">The third one is what we would attack first if someone else published this table. It is
-      here anyway, because a finding we only report once it is airtight is one we report too late to act on.</p>
-
-    <div class="endcta">
-      <h3>In private preview, a few design partners at a time.</h3>
-      <p class="endcta-body">The fit: a production workflow where cost or latency is starting to hurt, and the
-        people who know what good looks like are not on an ML team.</p>
-      <a class="btn btn-primary" href="https://cal.com/tushar-ironlabs" target="_blank" rel="noopener">Book a call</a>
+  <div class="endcta">
+    <h3>In private preview, a few design partners at a time.</h3>
+    <p class="endcta-body">The fit: a production workflow where cost or latency is starting to hurt, and the
+      people who know what good looks like are not on an ML team.</p>
+    <a class="btn btn-primary" href="https://cal.com/tushar-ironlabs" target="_blank" rel="noopener">Book a call</a>
     </div>
   </div>
-</section>
 
 </main>
 

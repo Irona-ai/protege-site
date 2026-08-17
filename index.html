@@ -433,6 +433,81 @@
   </div>
 </section>
 
+<!-- ── CAPABILITIES ───────────────────────────────────────────────────────── -->
+<section id="capabilities" class="tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 class="t-h3">Three ways a call gets cheaper.</h2>
+      <p class="lede">Routing picks the model. Training builds one when no existing model will do. Compression
+        cuts what every call carries. They compound, and none of them touch your integration.</p>
+    </div>
+
+    <div class="cap-grid reveal">
+
+      <div class="cap-panel">
+        <div class="cap-head">
+          <h3>Routing</h3>
+          <span>Per request</span>
+        </div>
+        <p class="cap-sub">Share of one workload</p>
+        <div class="mix">
+          <div class="mix-row is-us"><span class="m-who">Your model</span><span class="m-track"><span class="m-fill" style="width:46%"></span></span><span class="m-pct">46%</span></div>
+          <div class="mix-row"><span class="m-who">Small open</span><span class="m-track"><span class="m-fill" style="width:24%"></span></span><span class="m-pct">24%</span></div>
+          <div class="mix-row"><span class="m-who">Mid open</span><span class="m-track"><span class="m-fill" style="width:15%"></span></span><span class="m-pct">15%</span></div>
+          <div class="mix-row"><span class="m-who">Sonnet</span><span class="m-track"><span class="m-fill" style="width:10%"></span></span><span class="m-pct">10%</span></div>
+          <div class="mix-row"><span class="m-who">Opus</span><span class="m-track"><span class="m-fill" style="width:5%"></span></span><span class="m-pct">5%</span></div>
+        </div>
+        <p class="cap-note">Each request goes to the cheapest model that clears the eval for that task. The mix
+          moves as the task&rsquo;s own model gets better.</p>
+        <p class="cap-foot">Illustrative shape, not a customer&rsquo;s bill. Your split depends on your tasks.</p>
+      </div>
+
+      <div class="cap-panel">
+        <div class="cap-head">
+          <h3>Training</h3>
+          <span>&tau;&sup3;-bench</span>
+        </div>
+        <p class="cap-sub">Teachers &rarr; your model</p>
+        <div class="flow">
+          <span class="teachers">
+            <span class="chip"><b>Kimi K3</b></span>
+            <span class="chip"><b>Opus 5</b></span>
+            <span class="chip"><b>Qwen-3.8-Max</b></span>
+          </span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+          <span class="chip is-us"><b>27B</b><i>Yours</i></span>
+        </div>
+        <p class="cap-sub" style="margin-top:22px">Held-out score</p>
+        <div class="score">
+          <div class="score-row"><span class="s-k">27B base</span><span class="s-n">0.250</span></div>
+          <div class="score-row is-up"><span class="s-k">After training</span><span class="s-n">0.483</span></div>
+          <div class="score-row"><span class="s-k">Claude Opus 5</span><span class="s-n">0.543</span></div>
+        </div>
+        <p class="cap-note">Within six points of the frontier at 1/40th the cost per solved task.</p>
+        <p class="cap-foot">29 held-out tasks, 4 trials each. Full accounting on the case study.</p>
+      </div>
+
+      <div class="cap-panel">
+        <div class="cap-head">
+          <h3>Token compression</h3>
+          <span>36.5&times; fewer</span>
+        </div>
+        <p class="cap-sub">Same task, same eval</p>
+        <p class="cut"><del>Let me think through this step by step. First, I need to consider each of the
+          available fields and determine which ones are relevant.</del> <b>{"intent":"refund","priority":2}</b></p>
+        <div class="score" style="margin-top:20px">
+          <div class="score-row"><span class="s-k">Raw 8B</span><span class="s-n">1.39M</span></div>
+          <div class="score-row is-up"><span class="s-k">Schema, prefill, /no_think</span><span class="s-n">38k</span></div>
+        </div>
+        <p class="cap-note">Reasoning the task no longer needs is the cheapest thing to remove, and it needs no
+          training run. Score held at 0.9598 against 0.9560.</p>
+        <p class="cap-foot">30-task operations holdout. Measured eval tokens, not an estimate.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ── PROOF (the one dark band) ──────────────────────────────────────────── -->
 <section id="proof" class="proof">
   <div class="wrap">
@@ -787,6 +862,16 @@
         <p>The weights and the eval contract are yours to keep and to run anywhere. Regulated data stays inside your warehouse throughout; on the 39,962-row labeling run we only needed the problem shape, meaning the domain, the labels, a few examples and the eval contract.</p>
       </details>
     </div>
+  </div>
+</section>
+
+<!-- ── GUARANTEE ──────────────────────────────────────────────────────────── -->
+<section class="guarantee">
+  <div class="wrap">
+    <h2>Cheaper, or <em>we don&rsquo;t ship it</em>.</h2>
+    <p>A cheaper model reaches your traffic only after it clears the eval contract you defined, and only after
+      you accept it. If nothing clears, nothing moves and you keep paying what you pay today. That is the
+      outcome we publish alongside the wins.</p>
   </div>
 </section>
 
