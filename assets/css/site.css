@@ -902,6 +902,65 @@ section.usedby { padding-block: 0 clamp(40px, 5vw, 60px); }
 }
 .proof .wrap { position: relative; z-index: 1; }
 .proof .lede { color: var(--white-a56); }
+/* Three cards that point rather than prove. The bar charts they replaced now
+   live only on benchmarks/ and the case study, so the landing page stops
+   competing with its own evidence pages. Whole card is the link: one target,
+   no "read more" competing with the figure above it. */
+.proofrow {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border-muted-d);
+}
+.pcard {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  padding: 30px 28px 28px 0;
+  text-decoration: none;
+  color: inherit;
+}
+.pcard + .pcard { padding-left: 28px; border-left: 1px solid var(--border-faint-d); }
+.p-k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--white-a56);
+}
+.p-v {
+  margin-top: 16px;
+  font-size: clamp(38px, 4.6vw, 54px);
+  line-height: 1;
+  letter-spacing: -.038em;
+  font-weight: 700;
+  color: var(--heat-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+.p-n { margin-top: 12px; font-size: 14px; line-height: 21px; color: var(--accent-white); max-width: 22ch; }
+.p-d {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--white-a56);
+}
+.p-go {
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--heat-on-dark);
+}
+.p-go .arw { display: inline-block; transition: transform .2s var(--ease); }
+.pcard:hover .p-go .arw { transform: translateX(3px); }
+.pcard:hover .p-n { color: #fff; }
+@media (max-width: 860px) {
+  .proofrow { grid-template-columns: 1fr; }
+  .pcard { padding: 26px 0 24px; }
+  .pcard + .pcard { padding-left: 0; border-left: none; border-top: 1px solid var(--border-faint-d); }
+}
+
 .result {
   margin-top: clamp(40px, 5vw, 60px);
   padding-top: clamp(28px, 3.4vw, 40px);
@@ -1668,6 +1727,133 @@ table.grid {
   .kv { grid-template-columns: 1fr; }
   .kv > div { padding-right: 0; }
   .kv > div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--border-faint); }
+}
+
+/* --------------------------------------------------------------------------
+   COMPOUNDING — same request over time, the constant integration, the ledger
+   -------------------------------------------------------------------------- */
+
+/* Every figure here declares itself a worked example in its own head, not in a
+   footnote below the fold. The numbers are illustrative; the floor under them
+   (the tau3 case study) is measured and cited in the note. */
+.sr-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-muted);
+}
+.sr-head code {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--heat-text);
+  background: var(--heat-6);
+  border: 1px solid var(--heat-24);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+.sr-head span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.samereq { margin-top: 40px; }
+.sr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border-faint);
+}
+.sr-col { padding: 24px 24px 26px 0; }
+.sr-col + .sr-col { padding-left: 24px; border-left: 1px solid var(--border-faint); }
+.sr-when {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.sr-col.is-us .sr-when { color: var(--heat-text); }
+/* The request is identical in every column, so it is set identically too:
+   same size, same colour, same measure. Any visual difference would undercut
+   the one thing the figure is arguing. */
+.sr-req {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text-2);
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--border-muted);
+}
+.sr-facts { margin-top: 16px; display: grid; gap: 10px; }
+.sr-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sr-facts dt { font-size: 13px; color: var(--text-3); }
+.sr-facts dd { margin: 0; font-family: var(--mono); font-size: 13px; font-weight: 600; }
+.sr-cost { font-size: 16px !important; }
+.sr-col.is-us .sr-cost { color: var(--heat-text); }
+.sr-note { margin-top: 20px; font-size: 13.5px; line-height: 22px; color: var(--text-2); max-width: 78ch; }
+.sr-note b { color: var(--accent-black); font-weight: 650; }
+
+/* The integration that does not move, beside the things that do. */
+.constant {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 0;
+  border: 1px solid var(--border-muted);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.const-code { padding: 24px 26px 22px; background: var(--bg-lighter); }
+.const-side { padding: 24px 26px 22px; border-left: 1px solid var(--border-faint); }
+.const-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.const-code pre {
+  margin-top: 14px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 21px;
+  color: var(--accent-black);
+}
+.const-code pre b { color: var(--heat-text); font-weight: 600; }
+.const-foot { margin-top: 16px; font-size: 12.5px; line-height: 20px; color: var(--text-3); }
+.const-tbl { margin-top: 14px; width: 100%; border-collapse: collapse; }
+.const-tbl th, .const-tbl td { padding: 9px 8px 9px 0; font-size: 13px; text-align: right; }
+.const-tbl th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+.const-tbl td { font-family: var(--mono); color: var(--text-2); }
+.const-tbl td.us { color: var(--heat-text); font-weight: 650; }
+.const-tbl tr + tr th, .const-tbl tr + tr td { border-top: 1px solid var(--border-faint); }
+
+/* The ledger. A rejected candidate is in the middle on purpose. */
+.ledger { margin-top: 48px; }
+.ledger .table-scroll { margin-top: 18px; }
+.ledger-tbl th:first-child, .ledger-tbl td:first-child { width: auto; }
+.ledger-tbl { min-width: 560px; }
+.ledger-tbl tbody th { font-family: var(--mono); font-size: 13px; }
+.ledger-tbl tr.is-dead th, .ledger-tbl tr.is-dead td { color: var(--text-3); }
+.ledger-tbl tr.is-dead { background: var(--black-a4); }
+
+@media (max-width: 880px) {
+  .sr-grid { grid-template-columns: 1fr; }
+  .sr-col { padding: 22px 0 20px; }
+  .sr-col + .sr-col { padding-left: 0; border-left: none; border-top: 1px solid var(--border-faint); }
+  .constant { grid-template-columns: 1fr; }
+  .const-side { border-left: none; border-top: 1px solid var(--border-faint); }
 }
 
 /* --------------------------------------------------------------------------

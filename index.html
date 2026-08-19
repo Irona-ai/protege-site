@@ -508,81 +508,144 @@
   </div>
 </section>
 
+<!-- ── COMPOUNDING ────────────────────────────────────────────────────────── -->
+<section id="compounds-over-time" class="tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 class="t-h3">The request never changes. The bill does.</h2>
+      <p class="lede">Your integration is written once. Behind it, the same call gets routed down, then trained
+        on its own traces, and the price per solved task falls while the score holds.</p>
+    </div>
+
+    <figure class="samereq reveal">
+      <figcaption class="sr-head">
+        <code>invoice_extraction</code>
+        <span>Worked example &middot; one workload, three points in its life</span>
+      </figcaption>
+
+      <div class="sr-grid">
+        <div class="sr-col">
+          <p class="sr-when">First week</p>
+          <p class="sr-req">&ldquo;Extract the invoice total and due date.&rdquo;</p>
+          <dl class="sr-facts">
+            <div><dt>Served by</dt><dd>Frontier generalist</dd></div>
+            <div><dt>Eval score</dt><dd>0.91</dd></div>
+            <div><dt>Per solved task</dt><dd class="sr-cost">$2.40</dd></div>
+          </dl>
+        </div>
+        <div class="sr-col">
+          <p class="sr-when">After the eval contract</p>
+          <p class="sr-req">&ldquo;Extract the invoice total and due date.&rdquo;</p>
+          <dl class="sr-facts">
+            <div><dt>Served by</dt><dd>Small open model</dd></div>
+            <div><dt>Eval score</dt><dd>0.92</dd></div>
+            <div><dt>Per solved task</dt><dd class="sr-cost">$0.31</dd></div>
+          </dl>
+        </div>
+        <div class="sr-col is-us">
+          <p class="sr-when">After training</p>
+          <p class="sr-req">&ldquo;Extract the invoice total and due date.&rdquo;</p>
+          <dl class="sr-facts">
+            <div><dt>Served by</dt><dd>Your model</dd></div>
+            <div><dt>Eval score</dt><dd>0.94</dd></div>
+            <div><dt>Per solved task</dt><dd class="sr-cost">$0.09</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <p class="sr-note">The request text is identical in all three columns; that is the point. Figures are a
+        worked example, not a customer&rsquo;s account. The floor under them is measured: on &tau;&sup3;-bench a
+        trained 27B reached <b>$0.55 per solved task against Opus&nbsp;5&rsquo;s $23.22</b>.</p>
+    </figure>
+
+    <div class="constant reveal">
+      <div class="const-code">
+        <p class="const-label">Your code, all three times</p>
+<pre><code>resp = client.chat.completions.create(
+    model=<b>MODEL</b>,
+    messages=messages,
+    extra_body={"task": "invoice_extraction"},
+)</code></pre>
+        <p class="const-foot">Byte-identical across all three. <b>MODEL</b> is one config value, changed with
+          you and reversible. No redeploy, no SDK change, no migration.</p>
+      </div>
+
+      <div class="const-side">
+        <p class="const-label">What moved behind it</p>
+        <table class="const-tbl">
+          <tbody>
+            <tr><th scope="row">Model</th><td>frontier</td><td>small open</td><td class="us">yours</td></tr>
+            <tr><th scope="row">Score</th><td>0.91</td><td>0.92</td><td class="us">0.94</td></tr>
+            <tr><th scope="row">$ / solve</th><td>$2.40</td><td>$0.31</td><td class="us">$0.09</td></tr>
+          </tbody>
+        </table>
+        <p class="const-foot">Each response says which model served it, so a quality change is traceable to a
+          route change instead of guessed at.</p>
+      </div>
+    </div>
+
+    <figure class="ledger reveal">
+      <figcaption class="sr-head">
+        <code>invoice_extraction</code>
+        <span>Worked example &middot; version history</span>
+      </figcaption>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Version history for one workload">
+        <table class="grid grid-num ledger-tbl">
+          <caption class="sr-only">Each version with its eval delta, cost delta, traces behind it and outcome</caption>
+          <thead>
+            <tr>
+              <th scope="col">Version</th><th scope="col">Eval</th><th scope="col">$/solve</th>
+              <th scope="col">Traces</th><th scope="col">Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">v1</th><td>0.910</td><td>$2.40</td><td>12,400</td><td class="n">Baseline</td></tr>
+            <tr><th scope="row">v2</th><td class="y">+0.006</td><td class="y">&minus;34%</td><td>18,900</td><td class="n">Shipped</td></tr>
+            <tr><th scope="row">v3</th><td class="y">+0.002</td><td class="y">&minus;11%</td><td>24,100</td><td class="n">Shipped</td></tr>
+            <tr class="is-dead"><th scope="row">c4</th><td>&minus;0.011</td><td>&minus;29%</td><td>26,700</td><td class="n">Rejected, missed the eval</td></tr>
+            <tr><th scope="row" class="us">v4</th><td class="us y">+0.009</td><td class="us y">&minus;18%</td><td class="us">31,500</td><td class="us">Shipped</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sr-note">Cheaper is necessary and not sufficient. <b>c4 was 29% cheaper and did not ship</b>,
+        because it lost 0.011 on the contract. That row is the whole product: a candidate only reaches your
+        traffic when it clears the eval and you accept it.</p>
+    </figure>
+  </div>
+</section>
+
 <!-- ── PROOF (the one dark band) ──────────────────────────────────────────── -->
 <section id="proof" class="proof">
   <div class="wrap">
     <div class="section-head reveal">
       <h2 class="t-h3">Three domains. Three published benchmarks.</h2>
-      <p class="lede">Every bar below is a measured run with its n count, its standard deviation and its cost
-        accounting. The runs that lost are published too.</p>
+      <p class="lede">Every figure below is a measured run, published with its n count, its standard deviation
+        and its cost accounting. So are the runs that lost.</p>
     </div>
 
-    <article class="result reveal">
-      <h3 class="result-num">+13%<span> higher eval score than Sonnet 4.6, on its own benchmark</span></h3>
-      <div class="chart">
-        <div class="ch-row">
-          <span class="ch-name">Baseline open model</span>
-          <span class="ch-track"><span class="fill" style="width:57%"></span></span>
-          <span class="ch-val">0.400</span>
-        </div>
-        <div class="ch-row">
-          <span class="ch-name">Sonnet 4.6</span>
-          <span class="ch-track"><span class="fill" style="width:80%"></span></span>
-          <span class="ch-val">0.557</span>
-        </div>
-        <div class="ch-row is-us">
-          <span class="ch-name">Protégé</span>
-          <span class="ch-track"><span class="fill" style="width:90%"></span></span>
-          <span class="ch-val">0.630</span>
-        </div>
-        <p class="ch-foot">Write-heavy CRM tasks on Zapier AutomationBench, partial credit, n=10. Bars run 0 to
-          0.70. Protégé scored 1.13&times; Sonnet's score at a quarter of its cost.</p>
-      </div>
-      <a class="tlink" href="benchmarks/#automationbench">See the AutomationBench run <span class="arw" aria-hidden="true">&rarr;</span></a>
-    </article>
-
-    <article class="result reveal">
-      <h3 class="result-num">5.2&times;<span> lower p50 latency, fast enough for the request path</span></h3>
-      <div class="chart">
-        <div class="ch-row">
-          <span class="ch-name">Sonnet API</span>
-          <span class="ch-track"><span class="fill" style="width:100%"></span></span>
-          <span class="ch-val">1.94s</span>
-        </div>
-        <div class="ch-row is-us">
-          <span class="ch-name">Protégé, 8B on Fireworks</span>
-          <span class="ch-track"><span class="fill" style="width:19%"></span></span>
-          <span class="ch-val">369ms</span>
-        </div>
-        <p class="ch-foot">30-task operations holdout, 90-trajectory production-style serving run. The same
-          slice also came in 6.0&times; cheaper on measured token cost.</p>
-      </div>
-      <a class="tlink" href="benchmarks/#operations">See the operations ladder <span class="arw" aria-hidden="true">&rarr;</span></a>
-    </article>
-
-    <article class="result reveal">
-      <h3 class="result-num">50&times;<span> lower cost than Opus, cheap enough to run the whole table</span></h3>
-      <div class="chart">
-        <div class="ch-row is-us">
-          <span class="ch-name">Protégé, 30B</span>
-          <span class="ch-track"><span class="fill" style="width:2%"></span></span>
-          <span class="ch-val">$2.82</span>
-        </div>
-        <div class="ch-row">
-          <span class="ch-name">Sonnet</span>
-          <span class="ch-track"><span class="fill" style="width:8.6%"></span></span>
-          <span class="ch-val">$12</span>
-        </div>
-        <div class="ch-row">
-          <span class="ch-name">Opus</span>
-          <span class="ch-track"><span class="fill" style="width:100%"></span></span>
-          <span class="ch-val">$140</span>
-        </div>
-        <p class="ch-foot">39,962 rows labeled three ways, full cost accounting, bars to scale. Cheap did not
-          mean worse: 99.30% three-way agreement, and the regulated data never left the warehouse.</p>
-      </div>
-      <a class="tlink" href="benchmarks/#labeling">See the labeling cost accounting <span class="arw" aria-hidden="true">&rarr;</span></a>
-    </article>
+    <div class="proofrow reveal">
+      <a class="pcard" href="case-study/tool-use-tau3/">
+        <span class="p-k">Cost</span>
+        <span class="p-v">1/40</span>
+        <span class="p-n">of Opus 5, per solved task</span>
+        <span class="p-d">Tool use &middot; &tau;&sup3;-bench banking</span>
+        <span class="p-go">Read the case study <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pcard" href="benchmarks/#automationbench">
+        <span class="p-k">Quality</span>
+        <span class="p-v">+13%</span>
+        <span class="p-n">eval score over Sonnet 4.6</span>
+        <span class="p-d">Sales and CRM agents</span>
+        <span class="p-go">See the run <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pcard" href="benchmarks/#operations">
+        <span class="p-k">Latency</span>
+        <span class="p-v">5.2&times;</span>
+        <span class="p-n">lower p50, 369ms against 1.94s</span>
+        <span class="p-d">Operations workflows</span>
+        <span class="p-go">See the ladder <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
 
     <div class="proof-foot reveal">
       <p>A bigger blind GEPA budget lost, landing at 0.252 &plusmn;0.144. We published that too. The failures
