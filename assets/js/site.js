@@ -68,8 +68,13 @@
       });
     }
 
+    /* Once the reader drives the loop themselves, scroll stops driving it.
+       Otherwise a click would be undone by the next scroll event, which reads
+       as the control fighting you. */
+    var userDrove = false;
+
     tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { select(t.getAttribute("data-step")); });
+      t.addEventListener("click", function () { userDrove = true; select(t.getAttribute("data-step")); });
       t.addEventListener("keydown", function (ev) {
         var k = ev.key, next = null;
         if (k === "ArrowRight" || k === "ArrowDown") next = (i + 1) % tabs.length;
@@ -78,9 +83,32 @@
         else if (k === "End") next = tabs.length - 1;
         if (next === null) return;
         ev.preventDefault();
+        userDrove = true;
         select(tabs[next].getAttribute("data-step"), true);
       });
     });
+
+    /* Scroll-driven advance. The markers are laid over the pinned stage, one
+       per step; a marker fires when it crosses the viewport centre, which is
+       what the -50%/-50% rootMargin collapses the root to.
+
+       Gated on the same conditions as the CSS pin, so the two can never
+       disagree: wide viewport, motion allowed, markers present. */
+    var scroller = loop.closest ? loop.closest(".loopscroll") : null;
+    var marks = [].slice.call((scroller || document).querySelectorAll("[data-scroll-step]"));
+    var wide = window.matchMedia("(min-width: 900px)");
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (marks.length && "IntersectionObserver" in window && wide.matches && !still.matches) {
+      var io = new IntersectionObserver(function (entries) {
+        if (userDrove) return;
+        entries.forEach(function (e) {
+          if (e.isIntersecting) select(e.target.getAttribute("data-scroll-step"));
+        });
+      }, { rootMargin: "-50% 0px -50% 0px", threshold: 0 });
+
+      marks.forEach(function (m) { io.observe(m); });
+    }
   }
 
   /* Interactive dot field.

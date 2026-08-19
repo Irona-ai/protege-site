@@ -160,6 +160,8 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div id="navSentinel" aria-hidden="true"></div>
 
+<div class="rail" aria-hidden="true"><span class="rail-orb"></span></div>
+
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Protégé home">
@@ -352,82 +354,95 @@
         goes up between vendor releases.</p>
     </div>
 
-    <div class="loop reveal">
-      <!-- The orbit is the control. Icon and heading travel together; hovering or
-           focusing one stops the ring and raises its heading. -->
-      <div class="loop-orbit">
-        <svg class="loop-arc" viewBox="0 0 520 520" aria-hidden="true">
-          <defs>
-            <marker id="loopArrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6"
-                    orient="auto">
-              <path d="M0 0 L12 6 L0 12 z" fill="var(--heat-100)"/>
-            </marker>
-          </defs>
-          <!-- an arc that stops short of closing, so it reads as a cycle -->
-          <path class="loop-arc-line" d="M 260 60 A 200 200 0 1 1 178 78"/>
-          <path class="loop-arc-head" d="M 196 70 A 200 200 0 0 1 178 78" marker-end="url(#loopArrow)"/>
-          <path class="loop-chev" d="M -7 -7 L 3 0 L -7 7" transform="translate(438.2 350.8) rotate(117)"/>
-          <path class="loop-chev" d="M -7 -7 L 3 0 L -7 7" transform="translate(169.2 438.2) rotate(207)"/>
-          <path class="loop-chev" d="M -7 -7 L 3 0 L -7 7" transform="translate(81.8 169.2) rotate(297)"/>
-          <path class="loop-chev" d="M -7 -7 L 3 0 L -7 7" transform="translate(350.8 81.8) rotate(387)"/>
-          <path class="loop-arc-run"  d="M 260 60 A 200 200 0 1 1 190 73"/>
-        </svg>
-
-        <div class="orbit-track" role="tablist" aria-label="The four steps of the loop">
-          <button class="onode" type="button" role="tab" id="tab-1" data-step="1" style="--i:0"
-                  aria-selected="true" aria-controls="loop-panel" tabindex="0">
-            <span class="onode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-fill" d="M3.5 13.5h17v5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 13.5h4l1.5 3h6l1.5-3h4v5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M12 3v7.5m0 0 3-3m-3 3-3-3"/></svg></span>
-            <span class="onode-label" aria-hidden="true"><b>01</b> Capture</span>
-            <span class="sr-only">Step 01, Capture</span>
-          </button>
-          <button class="onode" type="button" role="tab" id="tab-2" data-step="2" style="--i:1"
-                  aria-selected="false" aria-controls="loop-panel" tabindex="-1">
-            <span class="onode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="i-fill" x="4" y="3" width="12" height="18" rx="2"/><path d="M16 12.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M7.5 8h5M7.5 12h3"/><path d="m14 17.5 2 2 4-4.5"/></svg></span>
-            <span class="onode-label" aria-hidden="true"><b>02</b> Evaluate</span>
-            <span class="sr-only">Step 02, Evaluate</span>
-          </button>
-          <button class="onode" type="button" role="tab" id="tab-3" data-step="3" style="--i:2"
-                  aria-selected="false" aria-controls="loop-panel" tabindex="-1">
-            <span class="onode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-fill" d="M4 20h4v-6H4zm6 0h4v-9h-4zm6 0h4V7h-4z"/><path d="M4 20h4v-6H4zm6 0h4v-9h-4zm6 0h4V7h-4z"/><path d="m17 2.5.85 2.15L20 5.5l-2.15.85L17 8.5l-.85-2.15L14 5.5l2.15-.85z"/></svg></span>
-            <span class="onode-label" aria-hidden="true"><b>03</b> Train</span>
-            <span class="sr-only">Step 03, Train</span>
-          </button>
-          <button class="onode" type="button" role="tab" id="tab-4" data-step="4" style="--i:3"
-                  aria-selected="false" aria-controls="loop-panel" tabindex="-1">
-            <span class="onode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="i-fill" x="3" y="14" width="18" height="6.5" rx="2"/><rect x="3" y="14" width="18" height="6.5" rx="2"/><path d="M6.5 17.2h.01M9.5 17.2h.01"/><path d="M12 10.5V3m0 0 3.2 3.2M12 3 8.8 6.2"/><path d="M16.5 9.5a5.5 5.5 0 0 0-1.8-3.2M19.4 7.6a8.5 8.5 0 0 0-2.6-4.4"/></svg></span>
-            <span class="onode-label" aria-hidden="true"><b>04</b> Deploy</span>
-            <span class="sr-only">Step 04, Deploy</span>
-          </button>
+    <div class="loopscroll">
+      <div class="loopstage">
+        <div class="loop reveal">
+        <!-- The orbit is the control. Icon and heading travel together; hovering or
+             focusing one stops the ring and raises its heading. -->
+        <div class="loop-orbit">
+          <svg class="loop-arc" viewBox="0 0 520 520" aria-hidden="true">
+            <defs>
+              <marker id="loopArrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6"
+                      orient="auto">
+                <path d="M0 0 L12 6 L0 12 z" fill="var(--heat-100)"/>
+              </marker>
+            </defs>
+            <!-- an arc that stops short of closing, so it reads as a cycle -->
+            <path class="loop-arc-line" d="M 260 60 A 200 200 0 1 1 178 78"/>
+            <path class="loop-arc-head" d="M 196 70 A 200 200 0 0 1 178 78" marker-end="url(#loopArrow)"/>
+            <path class="loop-chev" d="M -7 -7 L 3 0 L -7 7" transform="translate(438.2 350.8) rotate(117)"/>
+            <path class="loop-chev" d="M -7 -7 L 3 0 L -7 7" transform="translate(169.2 438.2) rotate(207)"/>
+            <path class="loop-chev" d="M -7 -7 L 3 0 L -7 7" transform="translate(81.8 169.2) rotate(297)"/>
+            <path class="loop-chev" d="M -7 -7 L 3 0 L -7 7" transform="translate(350.8 81.8) rotate(387)"/>
+            <path class="loop-arc-run"  d="M 260 60 A 200 200 0 1 1 190 73"/>
+          </svg>
+  
+          <div class="orbit-track" role="tablist" aria-label="The four steps of the loop">
+            <button class="onode" type="button" role="tab" id="tab-1" data-step="1" style="--i:0"
+                    aria-selected="true" aria-controls="loop-panel" tabindex="0">
+              <span class="onode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-fill" d="M3.5 13.5h17v5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 13.5h4l1.5 3h6l1.5-3h4v5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M12 3v7.5m0 0 3-3m-3 3-3-3"/></svg></span>
+              <span class="onode-label" aria-hidden="true"><b>01</b> Capture</span>
+              <span class="sr-only">Step 01, Capture</span>
+            </button>
+            <button class="onode" type="button" role="tab" id="tab-2" data-step="2" style="--i:1"
+                    aria-selected="false" aria-controls="loop-panel" tabindex="-1">
+              <span class="onode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="i-fill" x="4" y="3" width="12" height="18" rx="2"/><path d="M16 12.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M7.5 8h5M7.5 12h3"/><path d="m14 17.5 2 2 4-4.5"/></svg></span>
+              <span class="onode-label" aria-hidden="true"><b>02</b> Evaluate</span>
+              <span class="sr-only">Step 02, Evaluate</span>
+            </button>
+            <button class="onode" type="button" role="tab" id="tab-3" data-step="3" style="--i:2"
+                    aria-selected="false" aria-controls="loop-panel" tabindex="-1">
+              <span class="onode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-fill" d="M4 20h4v-6H4zm6 0h4v-9h-4zm6 0h4V7h-4z"/><path d="M4 20h4v-6H4zm6 0h4v-9h-4zm6 0h4V7h-4z"/><path d="m17 2.5.85 2.15L20 5.5l-2.15.85L17 8.5l-.85-2.15L14 5.5l2.15-.85z"/></svg></span>
+              <span class="onode-label" aria-hidden="true"><b>03</b> Train</span>
+              <span class="sr-only">Step 03, Train</span>
+            </button>
+            <button class="onode" type="button" role="tab" id="tab-4" data-step="4" style="--i:3"
+                    aria-selected="false" aria-controls="loop-panel" tabindex="-1">
+              <span class="onode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="i-fill" x="3" y="14" width="18" height="6.5" rx="2"/><rect x="3" y="14" width="18" height="6.5" rx="2"/><path d="M6.5 17.2h.01M9.5 17.2h.01"/><path d="M12 10.5V3m0 0 3.2 3.2M12 3 8.8 6.2"/><path d="M16.5 9.5a5.5 5.5 0 0 0-1.8-3.2M19.4 7.6a8.5 8.5 0 0 0-2.6-4.4"/></svg></span>
+              <span class="onode-label" aria-hidden="true"><b>04</b> Deploy</span>
+              <span class="sr-only">Step 04, Deploy</span>
+            </button>
+          </div>
+  
+          <p class="loop-center">production traces<br>feed the next pass</p>
         </div>
-
-        <p class="loop-center">production traces<br>feed the next pass</p>
+  
+        <div class="loop-panel" id="loop-panel" role="tabpanel" aria-labelledby="tab-1">
+          <div class="lp" data-step="1">
+            <p class="lp-n">Step 01</p>
+            <h3 class="lp-title">Capture</h3>
+            <p class="lp-body">Send two months of inference spend and the traces behind it. You get back a map of which workflows actually repeat, what each one costs you, and which are bounded enough to replace.</p>
+            <a class="btn btn-primary btn-sm" href="#audit">Request the route audit <span class="arw" aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="lp" data-step="2" hidden>
+            <p class="lp-n">Step 02</p>
+            <h3 class="lp-title">Evaluate</h3>
+            <p class="lp-body">Before anything is optimized, an eval contract fixes what a correct answer is for your workflow, with n counts and standard deviations. Skip it and every number that follows is decoration.</p>
+            <a class="btn btn-primary btn-sm" href="#method">See the ladder <span class="arw" aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="lp" data-step="3" hidden>
+            <p class="lp-n">Step 03</p>
+            <h3 class="lp-title">Train</h3>
+            <p class="lp-body">Only if the eval says you have to. We climb rung by rung and stop at the cheapest one that clears, which is why most bounded workflows never reach a training run at all.</p>
+            <a class="btn btn-primary btn-sm" href="benchmarks/">Read the benchmarks <span class="arw" aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="lp" data-step="4" hidden>
+            <p class="lp-n">Step 04</p>
+            <h3 class="lp-title">Deploy</h3>
+            <p class="lp-body">Weights you can download or an endpoint we host, your call. From then on it learns from its own production traces, and those traces are what the next pass captures.</p>
+            <a class="btn btn-primary btn-sm" href="#compounds">What compounds <span class="arw" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
       </div>
-
-      <div class="loop-panel" id="loop-panel" role="tabpanel" aria-labelledby="tab-1">
-        <div class="lp" data-step="1">
-          <p class="lp-n">Step 01</p>
-          <h3 class="lp-title">Capture</h3>
-          <p class="lp-body">Send two months of inference spend and the traces behind it. You get back a map of which workflows actually repeat, what each one costs you, and which are bounded enough to replace.</p>
-          <a class="btn btn-primary btn-sm" href="#audit">Request the route audit <span class="arw" aria-hidden="true">&rarr;</span></a>
-        </div>
-        <div class="lp" data-step="2" hidden>
-          <p class="lp-n">Step 02</p>
-          <h3 class="lp-title">Evaluate</h3>
-          <p class="lp-body">Before anything is optimized, an eval contract fixes what a correct answer is for your workflow, with n counts and standard deviations. Skip it and every number that follows is decoration.</p>
-          <a class="btn btn-primary btn-sm" href="#method">See the ladder <span class="arw" aria-hidden="true">&rarr;</span></a>
-        </div>
-        <div class="lp" data-step="3" hidden>
-          <p class="lp-n">Step 03</p>
-          <h3 class="lp-title">Train</h3>
-          <p class="lp-body">Only if the eval says you have to. We climb rung by rung and stop at the cheapest one that clears, which is why most bounded workflows never reach a training run at all.</p>
-          <a class="btn btn-primary btn-sm" href="benchmarks/">Read the benchmarks <span class="arw" aria-hidden="true">&rarr;</span></a>
-        </div>
-        <div class="lp" data-step="4" hidden>
-          <p class="lp-n">Step 04</p>
-          <h3 class="lp-title">Deploy</h3>
-          <p class="lp-body">Weights you can download or an endpoint we host, your call. From then on it learns from its own production traces, and those traces are what the next pass captures.</p>
-          <a class="btn btn-primary btn-sm" href="#compounds">What compounds <span class="arw" aria-hidden="true">&rarr;</span></a>
-        </div>
+      </div>
+      <!-- Scroll markers. Absolutely positioned so they add no height of their own;
+           the container supplies the scroll length and each marker fires as it
+           crosses the viewport centre. Presentational only, hence aria-hidden. -->
+      <div class="loopmarks" aria-hidden="true">
+        <span data-scroll-step="1"></span>
+        <span data-scroll-step="2"></span>
+        <span data-scroll-step="3"></span>
+        <span data-scroll-step="4"></span>
       </div>
     </div>
   </div>
