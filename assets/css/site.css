@@ -1730,6 +1730,44 @@ table.grid {
 }
 
 /* --------------------------------------------------------------------------
+   PINNED LOOP — the orbit advances on scroll
+   -------------------------------------------------------------------------- */
+
+/* The loop was click-only, which meant most readers saw step 01 and moved on.
+   Pinned, the four steps become the reason to keep scrolling, and the orbit is
+   still a tablist: click and arrow keys work exactly as before.
+
+   Only above 900px, because the orbit itself is already dropped below that and
+   a pinned stage on a phone is a scroll trap. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .loopscroll {
+    position: relative;
+    /* Four steps of half a viewport each. The stage is sticky inside this, so
+       this height is the scroll budget, not empty space. */
+    min-height: 200vh;
+  }
+  .loopstage {
+    position: sticky;
+    /* clears the sticky nav plus a breath */
+    top: 92px;
+  }
+  .loopmarks {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    pointer-events: none;
+  }
+}
+
+/* Everything below 900px, and anyone who asked for less motion, gets the
+   original static section: no pin, no scroll budget, markers inert. */
+.loopmarks { display: none; }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .loopmarks { display: grid; }
+}
+
+/* --------------------------------------------------------------------------
    COMPOUNDING — same request over time, the constant integration, the ledger
    -------------------------------------------------------------------------- */
 
@@ -2051,7 +2089,9 @@ table.grid {
   position: fixed;
   top: 0;
   bottom: 0;
-  left: max(24px, calc(50% - 500px));
+  /* Just outside the content column, not inside it. .wrap is --maxw wide and
+     centred, so this sits 26px left of its edge and never collides with text. */
+  left: max(20px, calc(50% - (var(--maxw) / 2) - 26px));
   width: 1px;
   background: linear-gradient(180deg, transparent, var(--border-muted) 8%,
               var(--border-muted) 92%, transparent);
